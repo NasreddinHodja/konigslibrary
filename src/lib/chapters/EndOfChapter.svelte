@@ -15,7 +15,7 @@
 <div class="flex w-full flex-col items-center justify-center gap-6 {className}">
   <p class="text-dim">End of {chapterLabel(manga.selectedChapter ?? '')}</p>
   {#if nextChapter}
-    <Button variant="primary" onclick={() => reader.goToNextChapter()}>
+    <Button variant="primary" class="pointer-events-auto" onclick={() => reader.goToNextChapter()}>
       next: {chapterLabel(nextChapter).toLowerCase()}
     </Button>
   {:else}

@@ -177,12 +177,15 @@ describe('PageTurnViewer', () => {
       expect(viewer()).toHaveAccessibleName('Page 2 of 3');
     });
 
-    it('step aside on the end screen so its button can be pressed', async () => {
+    it('still turn on the end screen, and leave its button pressable', async () => {
       const user = userEvent.setup();
       const v = await mountViewer(PageTurnViewer, loadedChapter(1), { chapters: twoChapters });
       v.commands.nextPage();
       flushSync();
-      expect(screen.queryByRole('button', { name: 'Next page' })).not.toBeInTheDocument();
+      await user.click(zone('Previous page'));
+      expect(viewer()).toHaveAccessibleName('Page 1 of 1');
+      await user.click(zone('Next page'));
+      expect(viewer()).toHaveAccessibleName('End of chapter');
       await user.click(screen.getByRole('button', { name: 'next: ch. 2' }));
       expect(v.reader.state.selectedChapter).toBe('chapter_0002-00');
     });

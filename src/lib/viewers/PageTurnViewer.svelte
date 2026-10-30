@@ -458,6 +458,8 @@
     {#each panels as panel (panel.key)}
       <div
         class="absolute inset-0 flex items-center justify-center"
+        class:z-20={panel.key === 'end'}
+        class:pointer-events-none={panel.key === 'end'}
         style:transform="translateX(calc({panel.slot * dirSign * 100}% + {offset}px))"
         style:will-change="transform"
         aria-hidden={panel.slot !== 0}
@@ -497,47 +499,46 @@
     </div>
   {/snippet}
 
-  <!-- Click zones: hidden on end screen so its buttons remain interactive -->
-  {#if !showEndScreen}
-    <div
-      role="button"
-      tabindex="0"
-      class="group absolute inset-y-0 left-0 z-10 flex items-center justify-start"
-      style:width="{TAP_ZONE * 100}%"
-      class:cursor-zoom-in={zoomHeld}
-      class:cursor-w-resize={!zoomHeld}
-      aria-label="Previous page"
-      {...zoneEvents(handleClickLeft)}
-    >
-      {#if !zoomHeld && canTurnLeft()}
-        {@render arrow('back')}
-      {/if}
-    </div>
+  <!-- Click zones. The end screen sits above them but lets clicks through
+       everywhere except its button. -->
+  <div
+    role="button"
+    tabindex="0"
+    class="group absolute inset-y-0 left-0 z-10 flex items-center justify-start"
+    style:width="{TAP_ZONE * 100}%"
+    class:cursor-zoom-in={zoomHeld}
+    class:cursor-w-resize={!zoomHeld}
+    aria-label="Previous page"
+    {...zoneEvents(handleClickLeft)}
+  >
+    {#if !zoomHeld && canTurnLeft()}
+      {@render arrow('back')}
+    {/if}
+  </div>
 
-    <div
-      role="button"
-      tabindex="0"
-      class="absolute inset-y-0 z-10"
-      style:left="{TAP_ZONE * 100}%"
-      style:right="{TAP_ZONE * 100}%"
-      class:cursor-zoom-in={zoomHeld}
-      aria-label="Toggle menu"
-      {...zoneEvents(handleClickCenter)}
-    ></div>
+  <div
+    role="button"
+    tabindex="0"
+    class="absolute inset-y-0 z-10"
+    style:left="{TAP_ZONE * 100}%"
+    style:right="{TAP_ZONE * 100}%"
+    class:cursor-zoom-in={zoomHeld}
+    aria-label="Toggle menu"
+    {...zoneEvents(handleClickCenter)}
+  ></div>
 
-    <div
-      role="button"
-      tabindex="0"
-      class="group absolute inset-y-0 right-0 z-10 flex items-center justify-end"
-      style:width="{TAP_ZONE * 100}%"
-      class:cursor-zoom-in={zoomHeld}
-      class:cursor-e-resize={!zoomHeld}
-      aria-label="Next page"
-      {...zoneEvents(handleClickRight)}
-    >
-      {#if !zoomHeld && canTurnRight()}
-        {@render arrow('next')}
-      {/if}
-    </div>
-  {/if}
+  <div
+    role="button"
+    tabindex="0"
+    class="group absolute inset-y-0 right-0 z-10 flex items-center justify-end"
+    style:width="{TAP_ZONE * 100}%"
+    class:cursor-zoom-in={zoomHeld}
+    class:cursor-e-resize={!zoomHeld}
+    aria-label="Next page"
+    {...zoneEvents(handleClickRight)}
+  >
+    {#if !zoomHeld && canTurnRight()}
+      {@render arrow('next')}
+    {/if}
+  </div>
 </div>
