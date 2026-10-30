@@ -274,10 +274,10 @@
   {#if savedProgress || canDownload}
     <div class="flex flex-wrap gap-3">
       {#if savedProgress}
-        <Button variant="primary" class="max-md:w-full" onclick={resume}>{resumeLabel}</Button>
+        <Button variant="primary" class="w-full" onclick={resume}>{resumeLabel}</Button>
       {/if}
       {#if canDownload}
-        <Button class="max-md:w-full" onclick={() => (confirmingDownload = true)}
+        <Button class="w-full" onclick={() => (confirmingDownload = true)}
           ><Icon name="download" /> download</Button
         >
       {/if}
@@ -352,8 +352,15 @@
     : 'pb-[calc(2rem_+_var(--safe-bottom))]'}"
   style="padding-top: var(--safe-top)"
 >
-  <div class="relative mx-auto flex w-full max-w-4xl flex-1 flex-col gap-3 px-3 pt-3 md:px-8">
-    <div class="flex flex-col gap-3 panel p-3">
+  <!-- On desktop the details are a column left of the chapters, held in view
+       while they scroll, and scrolling on their own if taller than the window. -->
+  <div
+    class="relative mx-auto flex w-full max-w-4xl flex-1 flex-col gap-3 px-3 pt-3 md:max-w-6xl md:flex-row md:items-start md:px-8"
+  >
+    <div
+      class="flex flex-col gap-3 panel p-3 md:sticky md:max-h-[calc(100dvh-var(--safe-top)-1.5rem)] md:w-80 md:shrink-0 md:overflow-y-auto"
+      style:top={isDesktop ? 'calc(var(--safe-top) + 0.75rem)' : undefined}
+    >
       <BackLink label="library" onclick={() => history.back()} />
 
       <h1 class="border-b border-ink text-2xl">{meta?.title || mangaName}</h1>
@@ -361,10 +368,10 @@
       {#if metaError && !meta}
         {@render actions()}
       {:else}
-        <!-- On a phone the facts go under the cover: beside it they'd get about
-             21 characters a line. -->
-        <div class="flex gap-3 {isDesktop ? '' : 'flex-col'}">
-          {@render cover(isDesktop ? 'h-72 w-48' : 'aspect-[2/3] w-44 self-center')}
+        <!-- The facts go under the cover: beside it they'd get about 21
+             characters a line. -->
+        <div class="flex flex-col gap-3">
+          {@render cover(isDesktop ? 'aspect-[2/3] w-full' : 'aspect-[2/3] w-44 self-center')}
           {@render facts()}
         </div>
         {@render actions()}
