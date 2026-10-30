@@ -218,7 +218,7 @@
 
 {#snippet tags()}
   <div class="flex flex-wrap items-baseline gap-x-2" bind:this={tagsEl}>
-    <span class="text-dim">tags</span>
+    <span class="w-full text-dim">tags</span>
     {#if meta && meta.tags.length}
       <!-- The fade is local: only tags added by more fade in, not the list as
            it loads; less fades them out as the row shrinks. The comma fades
