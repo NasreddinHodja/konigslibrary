@@ -39,6 +39,7 @@ test('logs out from Settings', async ({ page }) => {
   await page.goto('/settings');
   await expect(page.getByText(`logged in as ${ADMIN.username}`)).toBeVisible();
   await page.getByRole('button', { name: 'log out', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'log out', exact: true }).click();
   await expect(page).toHaveURL('/login');
   await page.goto('/');
   await expect(page).toHaveURL('/login');
