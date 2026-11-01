@@ -26,6 +26,21 @@ import androidx.core.view.WindowInsetsControllerCompat
 class MainActivity : TauriActivity() {
   companion object {
     const val DOWNLOADED_CHANNEL_ID = "kl_downloaded"
+    const val EXTRA_OPEN_SLUG = "open_slug"
+  }
+
+  /// The slug of the finished download whose notification was tapped, until
+  /// the page takes it. Set on the UI thread, taken on the JS bridge's.
+  @Volatile private var pendingOpen: String? = null
+
+  /// Keeps a tapped notification's manga for the page, and tells it if it's
+  /// already up; one starting reads it on load. Not when reopened from
+  /// recents, which hands back the intent the app was first started with.
+  private fun takeOpenRequest(intent: Intent?) {
+    if (intent == null || (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return
+    val slug = intent.getStringExtra(EXTRA_OPEN_SLUG) ?: return
+    pendingOpen = slug
+    webViewRef?.evaluateJavascript("window.dispatchEvent(new CustomEvent('nativeopenmanga'))", null)
   }
 
   private var webViewRef: WebView? = null
@@ -92,17 +107,20 @@ class MainActivity : TauriActivity() {
     }
 
     /// One manga finished downloading: a notification of its own, left
-    /// after the progress one goes. Tapping it opens the app.
+    /// after the progress one goes. Tapping it opens the manga's page.
     @JavascriptInterface
-    fun notifyDownloaded(title: String) {
+    fun notifyDownloaded(title: String, slug: String) {
       val manager = getSystemService(NotificationManager::class.java)
       manager.createNotificationChannel(
         NotificationChannel(DOWNLOADED_CHANNEL_ID, "Finished downloads", NotificationManager.IMPORTANCE_DEFAULT)
       )
+      val id = nextDownloadedId++
+      // Its id as the request code: one shared would carry the last slug.
       val tap = PendingIntent.getActivity(
-        this@MainActivity, 0,
+        this@MainActivity, id,
         Intent(this@MainActivity, MainActivity::class.java).apply {
           flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
+          putExtra(EXTRA_OPEN_SLUG, slug)
         },
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
       )
@@ -113,7 +131,14 @@ class MainActivity : TauriActivity() {
         .setContentIntent(tap)
         .setAutoCancel(true)
         .build()
-      manager.notify(nextDownloadedId++, notification)
+      manager.notify(id, notification)
+    }
+
+    @JavascriptInterface
+    fun takeOpenManga(): String {
+      val slug = pendingOpen ?: ""
+      pendingOpen = null
+      return slug
     }
 
     @JavascriptInterface
@@ -210,6 +235,12 @@ class MainActivity : TauriActivity() {
         requestNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
       }
     }
+    takeOpenRequest(intent)
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    takeOpenRequest(intent)
   }
 
   override fun onWindowFocusChanged(hasFocus: Boolean) {

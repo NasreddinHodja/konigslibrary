@@ -231,7 +231,9 @@ describe('a running download', () => {
     await vi.waitFor(() => expect(bridge.updateDownloadProgress).toHaveBeenLastCalledWith(1, 2));
     (await next()).finish();
     await vi.waitFor(() => expect(bridge.releaseWakeLock).toHaveBeenCalledOnce());
-    expect(bridge.notifyDownloaded).toHaveBeenCalledWith('Berserk');
+    expect(bridge.notifyDownloaded).toHaveBeenCalledWith('Berserk', 'berserk');
+    // Tapping its toast opens it too.
+    expect(toast()).toMatchObject({ phase: 'done', slug: 'berserk' });
   });
 });
 

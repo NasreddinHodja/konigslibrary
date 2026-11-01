@@ -99,6 +99,48 @@ describe('the layout', () => {
     });
   });
 
+  describe("a tapped 'downloaded' notification", () => {
+    afterEach(() => {
+      vi.unstubAllGlobals();
+      appPage.url = new URL('http://localhost/');
+    });
+
+    /// Android with Berserk downloaded, and the tapped slugs to hand out.
+    function android(taps: string[]) {
+      vi.stubGlobal('__kl', {
+        setStatusBarStyle: () => {},
+        takeOpenManga: () => taps.shift() ?? ''
+      });
+      return mockApp((cmd) => {
+        if (cmd === 'list_offline_manga')
+          return [{ slug: 'berserk', name: 'Berserk', path: '/downloads/berserk' }];
+        if (cmd === 'list_manga_chapters') return [];
+      });
+    }
+
+    it('opens its manga from Settings, on the start it caused', async () => {
+      appPage.url = new URL('http://localhost/settings');
+      const calls = android(['berserk']);
+      renderLayout();
+      await vi.waitFor(() =>
+        expect(calls).toContainEqual({
+          cmd: 'list_manga_chapters',
+          args: { path: '/downloads/berserk' }
+        })
+      );
+      expect(nav.goto).toHaveBeenCalledWith('/');
+    });
+
+    it('opens its manga with the app already up', async () => {
+      const taps: string[] = [];
+      const calls = android(taps);
+      renderLayout();
+      taps.push('berserk');
+      window.dispatchEvent(new CustomEvent('nativeopenmanga'));
+      await vi.waitFor(() => expect(calls.map((c) => c.cmd)).toContain('list_manga_chapters'));
+    });
+  });
+
   describe('in the app', () => {
     it("sends the page's uncaught errors to the log", async () => {
       const calls = mockApp();

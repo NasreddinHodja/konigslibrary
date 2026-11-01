@@ -6,7 +6,9 @@ type NativeBridge = {
   acquireWakeLock(label: string, current: number, total: number): void;
   updateDownloadProgress(current: number, total: number): void;
   releaseWakeLock(): void;
-  notifyDownloaded(title: string): void;
+  notifyDownloaded(title: string, slug: string): void;
+  /// The finished download whose notification was tapped, once; "" if none.
+  takeOpenManga?(): string;
   systemGestureInsets?(): string;
   hapticLongPress?(): void;
   copyText?(text: string): void;

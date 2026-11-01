@@ -11,6 +11,8 @@ export type Toast = {
   errorMessage?: string;
   /// Running downloads, which ToastStack folds into one past a few.
   group?: 'download';
+  /// A finished download of one manga: tapping the toast opens it.
+  slug?: string;
 };
 
 const DISMISS_DELAY = 3000;

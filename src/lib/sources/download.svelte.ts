@@ -236,8 +236,8 @@ export function saveManga(
     .then(() => {
       if (job.cancelled) return;
       events?.emit('download:complete', { slug });
-      updateToast(id, { phase: 'done', cancel: undefined });
-      nativeBridge()?.notifyDownloaded(title);
+      updateToast(id, { phase: 'done', cancel: undefined, slug });
+      nativeBridge()?.notifyDownloaded(title, slug);
     })
     .catch((err: unknown) => {
       if (job.cancelled) return;
@@ -377,7 +377,7 @@ export function saveMangas(
         if (stopped) return;
         if (!job.cancelled) {
           events?.emit('download:complete', { slug });
-          nativeBridge()?.notifyDownloaded(title);
+          nativeBridge()?.notifyDownloaded(title, slug);
         }
       } catch (err) {
         if (stopped) return;

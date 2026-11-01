@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onDestroy } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import './layout.css';
   import favicon from '$lib/assets/favicon.svg';
   import { readerActive } from '$lib/ui/reader-active.svelte';
@@ -11,6 +11,10 @@
   import CrashReport from '$lib/ui/CrashReport.svelte';
   import { logWebviewErrors } from '$lib/utils/diagnostics';
   import { sessionLost } from '$lib/api/auth.svelte';
+  import { nativeBridge } from '$lib/utils/bridge';
+  import { openDownloaded } from '$lib/sources/open-downloaded';
+  import { showError } from '$lib/ui/toast.svelte';
+  import { describeOpenFileError } from '$lib/utils/errors';
 
   let { children } = $props();
 
@@ -26,6 +30,26 @@
 
   $effect(() => {
     initTheme();
+  });
+
+  // A tapped "downloaded" notification opens its manga, from any screen but
+  // the login one; asked for on launch too, for a tap that started the app.
+  onMount(() => {
+    const bridge = nativeBridge();
+    if (!bridge?.takeOpenManga) return;
+    const open = async () => {
+      const slug = bridge.takeOpenManga!();
+      if (!slug || sessionLost()) return;
+      try {
+        if (page.url.pathname !== '/') await goto('/');
+        await openDownloaded(reader, slug);
+      } catch (err) {
+        showError(describeOpenFileError(err));
+      }
+    };
+    void open();
+    window.addEventListener('nativeopenmanga', open);
+    return () => window.removeEventListener('nativeopenmanga', open);
   });
 
   // A long press on touch is the app's: outside text fields it opens no

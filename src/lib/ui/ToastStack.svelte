@@ -2,13 +2,34 @@
   import Icon from './Icon.svelte';
   import { fly } from 'svelte/transition';
   import Spinner from './Spinner.svelte';
-  import { getToasts, removeToast, areDownloadsFolded, type Toast } from '$lib/ui/toast.svelte';
+  import {
+    getToasts,
+    removeToast,
+    areDownloadsFolded,
+    showError,
+    type Toast
+  } from '$lib/ui/toast.svelte';
   import {
     downloadProgress,
     activeDownloads,
     cancelAllDownloads
   } from '$lib/sources/download.svelte';
   import { ANIM_DURATION, ANIM_EXIT_DURATION, ANIM_EASE, ANIM_EASE_IN } from '$lib/utils/constants';
+  import { getReaderContext } from '$lib/context';
+  import { openDownloaded } from '$lib/sources/open-downloaded';
+  import { describeOpenFileError } from '$lib/utils/errors';
+
+  const reader = getReaderContext();
+
+  /// A finished download's toast opens its manga, and goes.
+  async function open(slug: string, dismiss: () => void) {
+    dismiss();
+    try {
+      await openDownloaded(reader, slug);
+    } catch (err) {
+      showError(describeOpenFileError(err));
+    }
+  }
 
   const FOLDED_ID = 'download-group';
 
@@ -98,7 +119,17 @@
       </span>
 
       <div class="flex min-w-0 flex-1 flex-col gap-1">
-        <span class="wrap-break-word">{toast.label}</span>
+        {#if toast.slug && toast.phase === 'done'}
+          {@const slug = toast.slug}
+          <button
+            class="hit relative cursor-pointer self-start text-left wrap-break-word text-ink hover:text-hi hover:underline"
+            onclick={() => open(slug, dismiss)}
+          >
+            {toast.label}
+          </button>
+        {:else}
+          <span class="wrap-break-word">{toast.label}</span>
+        {/if}
         <div>
           {#if toast.phase === 'fetching' && (toast.id === FOLDED_ID || toast.group === 'download')}
             <!-- The bar across the whole line, the count under it. -->
