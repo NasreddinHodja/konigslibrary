@@ -52,28 +52,27 @@
 
 <!-- A 1px ink frame; the chapter to resume, 2px more drawn inside it as an
      outline (it takes no room, so the bar stays level with the others') and
-     an inverted bar. -->
-<button
-  class="relative flex aspect-[2/3] cursor-pointer flex-col justify-end overflow-hidden border
-    border-ink text-left {highlighted
+     an inverted bar. The bar is over the button rather than in it: its words
+     would be the button's visible text, and differ from its name. -->
+<div
+  class="relative flex aspect-[2/3] flex-col justify-end overflow-hidden border border-ink {highlighted
     ? 'outline-2 -outline-offset-3 outline-ink outline-solid'
     : 'hover:border-hi'}"
-  {title}
-  aria-label={title}
-  {onclick}
   use:nearViewport={(v) => (near = v)}
 >
-  {#if pending}
-    <Skeleton class="absolute inset-0" />
-  {:else if src}
-    <img {src} alt="" class="absolute inset-0 h-full w-full object-cover object-top" />
-  {/if}
+  <button class="absolute inset-0 cursor-pointer" {title} aria-label={title} {onclick}>
+    {#if pending}
+      <Skeleton class="absolute inset-0" />
+    {:else if src}
+      <img {src} alt="" class="absolute inset-0 h-full w-full object-cover object-top" />
+    {/if}
+  </button>
   <div
-    class="relative flex items-baseline justify-between gap-1 border-t border-ink px-1 {highlighted
+    class="pointer-events-none relative flex items-baseline justify-between gap-1 border-t border-ink px-1 {highlighted
       ? 'bg-ink text-bg'
       : 'bg-bg'}"
   >
     <span class="tabular-nums">{number}</span>
     <span class="tabular-nums {highlighted ? '' : 'text-dim'}">{pageCount}p</span>
   </div>
-</button>
+</div>

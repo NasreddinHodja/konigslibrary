@@ -50,6 +50,18 @@
       ? 'border-double'
       : 'border-double hover:border-hi'}"
 >
+  <!-- Under the button rather than in it: its words would be the button's
+       visible text, and differ from its name. -->
+  {#if !(image.current && !failed) && !(loading || image.pending)}
+    <div class="pointer-events-none absolute inset-0 {disabled ? 'opacity-40' : ''}">
+      {#if placeholder}
+        {@render placeholder()}
+      {:else}
+        <div class="flex h-full w-full items-center justify-center text-dim">no cover</div>
+      {/if}
+    </div>
+  {/if}
+
   <button
     class="absolute inset-0 h-full w-full cursor-pointer disabled:cursor-default disabled:opacity-40"
     {onclick}
@@ -73,10 +85,6 @@
       />
     {:else if loading || image.pending}
       <Skeleton class="absolute inset-0" />
-    {:else if placeholder}
-      {@render placeholder()}
-    {:else}
-      <div class="flex h-full w-full items-center justify-center text-dim">no cover</div>
     {/if}
   </button>
 

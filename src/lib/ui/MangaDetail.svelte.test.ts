@@ -113,9 +113,11 @@ describe('MangaDetail', () => {
 
     it('turns the order around, and keeps it for next time', async () => {
       const { user } = await renderDetail();
-      await user.click(screen.getByRole('button', { name: 'Sort newest first' }));
+      await user.click(screen.getByRole('button', { name: 'oldest first: sort newest first' }));
       expect(tileNumbers()).toEqual(['Ch. 12.5', 'Ch. 2', 'Ch. 1']);
-      expect(screen.getByRole('button', { name: 'Sort oldest first' })).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: 'newest first: sort oldest first' })
+      ).toBeInTheDocument();
       expect(localStorage.getItem('kl:chapterSort')).toBe('desc');
     });
 

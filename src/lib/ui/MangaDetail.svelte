@@ -383,7 +383,9 @@
         <button
           class="hit relative flex cursor-pointer items-center text-ink hover:text-hi hover:underline"
           onclick={toggleSort}
-          aria-label={descending ? 'Sort oldest first' : 'Sort newest first'}
+          aria-label={descending
+            ? 'newest first: sort oldest first'
+            : 'oldest first: sort newest first'}
         >
           <span class="flex items-center gap-2"
             ><Icon name={descending ? 'down' : 'up'} size={18} />{descending

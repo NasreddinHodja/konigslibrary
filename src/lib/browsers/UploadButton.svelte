@@ -99,7 +99,7 @@
   <button
     type="button"
     onclick={handleClick}
-    aria-label={rail ? label : undefined}
+    aria-label={rail ? `upload: ${label}` : undefined}
     class="flex cursor-pointer flex-col items-center justify-center gap-1 border border-ink py-1 leading-4 {tab
       ? 'flex-1 self-stretch'
       : 'w-full'} {isDragOver ? 'bg-ink text-bg' : 'text-ink hover:bg-ink3 hover:text-hi'}"

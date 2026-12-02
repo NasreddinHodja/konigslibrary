@@ -26,7 +26,9 @@
         ? 'bg-ink text-bg'
         : 'text-ink group-hover:bg-ink3 group-hover:text-hi'}"
     >
-      {label}
+      <!-- The trailing space keeps the two words apart in the button's
+           visible text, which its name has to contain. -->
+      {label}{i === 0 ? ' ' : ''}
     </span>
   {/each}
 </button>
