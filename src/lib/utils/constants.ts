@@ -51,11 +51,79 @@ export function getServerToken(): string {
   return localStorage.getItem(LS_SERVER_TOKEN) || '';
 }
 
-/// Points the app at `url`. Another server's session doesn't carry over.
+/// A server the app has connected to, by the name it was given, if any.
+export type SavedServer = { url: string; name: string };
+
+/// `token` is the server's session while another server is the current one;
+/// the current one's is under `LS_SERVER_TOKEN`.
+type StoredServer = SavedServer & { token?: string };
+
+const LS_SERVERS = 'kl:servers';
+
+/// The stored list, with the current server in it: one connected to before
+/// servers were remembered isn't yet.
+function storedServers(): StoredServer[] {
+  let list: StoredServer[] = [];
+  try {
+    list = JSON.parse(localStorage.getItem(LS_SERVERS) || '[]');
+  } catch {
+    // Unreadable: started over.
+  }
+  const url = getServerUrl();
+  if (url && !list.some((s) => s.url === url)) list.unshift({ url, name: '' });
+  return list;
+}
+
+function storeServers(list: StoredServer[]) {
+  localStorage.setItem(LS_SERVERS, JSON.stringify(list));
+}
+
+/// The servers connected to, in the order they were added.
+export function getServers(): SavedServer[] {
+  if (!browser) return [];
+  return storedServers().map(({ url, name }) => ({ url, name }));
+}
+
+/// Points the app at `url`, and remembers it. Each server keeps its own
+/// session: the old one's is put away, and the new one's, if any, comes back.
 export function setServer(url: string) {
   if (!browser) return;
-  if (url !== getServerUrl()) localStorage.removeItem(LS_SERVER_TOKEN);
+  const list = storedServers();
+  const old = list.find((s) => s.url === getServerUrl());
+  let next = list.find((s) => s.url === url);
+  if (old && next === old) return;
+  if (old) old.token = getServerToken() || undefined;
+  if (!next) list.push((next = { url, name: '' }));
+  setServerToken(next.token ?? '');
+  delete next.token;
   localStorage.setItem(LS_SERVER_URL, url);
+  storeServers(list);
+}
+
+/// Adds a server to the list, or changes the one at `was`. A server that
+/// moves keeps its session; one already listed at the new address gives way.
+export function saveServer(url: string, name: string, was = url) {
+  if (!browser) return;
+  const list = storedServers();
+  const entry = list.find((s) => s.url === was);
+  const kept = list.filter((s) => s === entry || s.url !== url);
+  if (entry) Object.assign(entry, { url, name });
+  else kept.push({ url, name });
+  if (was === getServerUrl()) localStorage.setItem(LS_SERVER_URL, url);
+  // The current server's session isn't kept in the list.
+  else if (url === getServerUrl()) delete entry?.token;
+  storeServers(kept);
+}
+
+/// Drops a server and its session from this device. Forgetting the current
+/// one leaves the app with no server.
+export function forgetServer(url: string) {
+  if (!browser) return;
+  storeServers(storedServers().filter((s) => s.url !== url));
+  if (url === getServerUrl()) {
+    localStorage.removeItem(LS_SERVER_URL);
+    localStorage.removeItem(LS_SERVER_TOKEN);
+  }
 }
 
 export function setServerToken(token: string) {

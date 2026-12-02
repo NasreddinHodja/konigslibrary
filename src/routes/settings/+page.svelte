@@ -16,18 +16,12 @@
   import { isLocalServer, getServerUrl, reducedMotion } from '$lib/utils/constants';
   import { fetchServerSettings, saveServerSettings } from '$lib/api/server';
   import { isAndroid, isNative } from '$lib/utils/platform';
-  import { goto } from '$app/navigation';
   import { showError, showSuccess } from '$lib/ui/toast.svelte';
   import { errorMessage } from '$lib/utils/errors';
   import { getMangaDir, setMangaDir, expandHome } from '$lib/sources/native-library';
-  import {
-    validateAndConnect,
-    parseServerUrl,
-    probeServer,
-    isProbeable
-  } from '$lib/sources/server-connect';
   import ShareLan from '$lib/ui/ShareLan.svelte';
   import AccountSettings from '$lib/ui/AccountSettings.svelte';
+  import ServerPicker from '$lib/ui/ServerPicker.svelte';
   import Skeleton from '$lib/ui/Skeleton.svelte';
   import DirectoryBrowser from '$lib/ui/DirectoryBrowser.svelte';
   import { PRESETS, getTheme, mix, setTheme } from '$lib/theme';
@@ -113,7 +107,8 @@
   const android = isAndroid();
 
   // A server to log in to: this page's own, or the one connected to below.
-  const hasServer = isLocalServer || !!getServerUrl();
+  let serverUrl = $state(getServerUrl());
+  const hasServer = $derived(isLocalServer || !!serverUrl);
 
   // The page's sections, for the jump links; some only exist on some builds.
   // Android can't read shared storage by path; manga come in through Upload.
@@ -138,74 +133,6 @@
   async function saveDeviceDir() {
     deviceDir = await expandHome(deviceDir.trim());
     setMangaDir(deviceDir);
-  }
-
-  let serverUrl = $state(getServerUrl());
-  let connecting = $state(false);
-  let connectError: string | null = $state(null);
-  let probeStatus: 'idle' | 'checking' | 'ok' | 'error' = $state('idle');
-  let serverUrlInput: HTMLInputElement | undefined = $state();
-
-  $effect(() => {
-    const url = parseServerUrl(serverUrl);
-    connectError = null;
-    // The connected server isn't probed: the account below already says
-    // whether it's reachable.
-    if (!url || url === getServerUrl()) {
-      probeStatus = 'idle';
-      return;
-    }
-    probeStatus = 'checking';
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => {
-      if (!isProbeable(url)) {
-        probeStatus = 'error';
-        return;
-      }
-      probeServer(url, ctrl.signal).then(
-        () => (probeStatus = 'ok'),
-        (e) => {
-          if (ctrl.signal.aborted) return;
-          probeStatus = 'error';
-          connectError = errorMessage(e, 'Could not reach server');
-        }
-      );
-    }, 450);
-    return () => {
-      clearTimeout(timer);
-      ctrl.abort();
-    };
-  });
-
-  function clearServerUrl() {
-    serverUrl = '';
-    serverUrlInput?.focus();
-  }
-
-  async function connectServer() {
-    if (!serverUrl.trim()) return;
-    connecting = true;
-    // The last error stays up until this try settles, and the try takes at
-    // least a moment, so a fast answer doesn't blink the button and error.
-    const floor = new Promise((r) => setTimeout(r, 600));
-    try {
-      const [{ loginNeeded }] = await Promise.all([validateAndConnect(serverUrl), floor]);
-      connectError = null;
-      showSuccess('Connected to server');
-      goto(loginNeeded ? '/login' : '/');
-    } catch (e) {
-      await floor;
-      connectError = errorMessage(e, 'Could not reach server');
-    } finally {
-      connecting = false;
-    }
-  }
-
-  function handleServerUrlKey(e: KeyboardEvent) {
-    if (e.key === 'Enter') {
-      (e.currentTarget as HTMLInputElement).blur();
-      connectServer();
-    }
   }
 
   async function copyLogs() {
@@ -338,47 +265,7 @@
       <h2 class="underline">server</h2>
 
       {#if native}
-        <label class="flex flex-col gap-1">
-          {@render field('server url')}
-          <span class="relative">
-            <input
-              type="text"
-              bind:this={serverUrlInput}
-              bind:value={serverUrl}
-              placeholder="https://library.example.com"
-              onkeydown={handleServerUrlKey}
-              aria-label="Server URL"
-              aria-invalid={probeStatus === 'error'}
-              class="{FIELD} pr-8 {probeStatus === 'error' ? 'border-dashed' : ''}"
-            />
-            {#if serverUrl}
-              <button
-                class="absolute inset-y-0 right-0 flex cursor-pointer items-center px-2 text-ink hover:text-hi"
-                onclick={clearServerUrl}
-                aria-label="Clear"
-              >
-                <Icon name="close" size={12} />
-              </button>
-            {/if}
-          </span>
-        </label>
-        <div class="flex flex-wrap items-center gap-3">
-          <Button onclick={connectServer} disabled={connecting}>
-            <!-- Both labels laid over each other: the button keeps the
-                 longer one's width, so the error beside it holds still. -->
-            <span class="grid">
-              <span class="col-start-1 row-start-1 {connecting ? 'invisible' : ''}">connect</span>
-              <span class="col-start-1 row-start-1 {connecting ? '' : 'invisible'}"
-                >connecting…</span
-              >
-            </span>
-          </Button>
-          <!-- In words too, not only the field's border. -->
-          <span role="status" class={connectError ? 'text-ink' : 'text-dim'}>
-            {#if connectError}► <span>{connectError}</span>{:else if probeStatus === 'ok'}Server
-              found{/if}
-          </span>
-        </div>
+        <ServerPicker bind:url={serverUrl} />
       {/if}
       {#if hasServer}
         <AccountSettings />
