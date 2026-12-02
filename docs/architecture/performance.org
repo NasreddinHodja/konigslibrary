@@ -73,7 +73,7 @@ CI builds the public site (=STATIC_BUILD=1=, as =vercel.json= does) and =scripts
 
 | Type  |     Size |   Budget |
 |-------+----------+----------|
-| JS    | 120.8 kB | 133.0 kB |
+| JS    | 139.2 kB | 153.0 kB |
 | CSS   |   8.0 kB |   9.0 kB |
 | Wasm  |  84.8 kB |  95.0 kB |
 

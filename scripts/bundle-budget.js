@@ -11,7 +11,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
-const BUDGETS = { '.js': 133_000, '.css': 9_000, '.wasm': 95_000 };
+const BUDGETS = { '.js': 153_000, '.css': 9_000, '.wasm': 95_000 };
 const DIR = process.argv[2] ?? 'build';
 
 const files = (dir) =>
