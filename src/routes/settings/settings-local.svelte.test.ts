@@ -42,7 +42,7 @@ describe('settings of the local server', () => {
     fakeServer((url) => (url.pathname === '/api/auth/me' ? json({ username: 'ann' }) : undefined));
     render(Settings);
     expect(await screen.findByText('ann')).toBeInTheDocument();
-    expect(screen.queryByRole('textbox', { name: 'Server URL' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^(switch|connect)…$/ })).not.toBeInTheDocument();
   });
 
   it("shows the server's manga directory", async () => {

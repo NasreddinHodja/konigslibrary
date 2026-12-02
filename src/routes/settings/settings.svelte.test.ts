@@ -6,7 +6,7 @@ import Settings from './+page.svelte';
 import { resetBindings, resolveKey } from '$lib/keyboard/keybindings.svelte';
 import { applyTheme, PRESETS } from '$lib/theme';
 import { getToasts } from '$lib/ui/toast.svelte';
-import { fakeServer, json, serverDown } from '$lib/testing/server';
+import { fakeServer, json } from '$lib/testing/server';
 import { mockApp } from '$lib/testing/tauri';
 
 // SvelteKit's router isn't running: navigation is recorded, and the page
@@ -186,8 +186,6 @@ describe('settings on the web', () => {
 });
 
 describe('settings in the app', () => {
-  const serverUrlBox = () => screen.getByRole('textbox', { name: 'Server URL' });
-
   it('jumps to the library, server and diagnostics too', () => {
     mockApp();
     render(Settings);
@@ -267,121 +265,22 @@ describe('settings in the app', () => {
     render(Settings);
     expect(screen.queryByPlaceholderText('/home/user/Manga')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Library' })).not.toBeInTheDocument();
-    expect(serverUrlBox()).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'connect…' })).toBeInTheDocument();
   });
 
-  /// A server that's set up, answering only the check made before logging in.
-  const setUpServer = () =>
-    fakeServer((url) => (url.pathname === '/api/auth/setup' ? json({ needed: false }) : undefined));
-
-  it('connects to a server, then asks to log in', async () => {
-    const user = userEvent.setup();
-    mockApp();
-    const fetch = setUpServer();
-    render(Settings);
-    await user.type(serverUrlBox(), 'http://192.168.1.5:3000/?key=abc');
-    await user.click(screen.getByRole('button', { name: /^connect/ }));
-    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/login'));
-    expect(localStorage.getItem('kl:serverUrl')).toBe('http://192.168.1.5:3000');
-    expect(getToasts().map((t) => t.label)).toContain('Connected to server');
-    expect(fetch).toHaveBeenCalled();
-  });
-
-  it('goes straight home when still logged in to that server', async () => {
+  it('takes the account away with the connected server', async () => {
     const user = userEvent.setup();
     mockApp();
     localStorage.setItem('kl:serverUrl', 'http://192.168.1.5:3000');
     localStorage.setItem('kl:serverToken', 'tok');
-    setUpServer();
+    fakeServer((url) => (url.pathname === '/api/auth/me' ? json({ username: 'ann' }) : undefined));
     render(Settings);
-    await user.click(screen.getByRole('button', { name: /^connect/ }));
-    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/'));
-    expect(localStorage.getItem('kl:serverToken')).toBe('tok');
-  });
-
-  it("drops the old server's session for a new server", async () => {
-    const user = userEvent.setup();
-    mockApp();
-    localStorage.setItem('kl:serverUrl', 'http://192.168.1.5:3000');
-    localStorage.setItem('kl:serverToken', 'tok');
-    setUpServer();
-    render(Settings);
-    await user.clear(serverUrlBox());
-    await user.type(serverUrlBox(), '192.168.1.6:3000{Enter}');
-    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/login'));
-    expect(localStorage.getItem('kl:serverToken')).toBeNull();
-  });
-
-  it('says when the address reaches a server, as it is typed', async () => {
-    const user = userEvent.setup();
-    mockApp();
-    setUpServer();
-    render(Settings);
-    await user.type(serverUrlBox(), '192.168.1.5:3000');
-    await vi.waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Server found'), {
-      timeout: 2000
-    });
-    expect(serverUrlBox()).toHaveAttribute('aria-invalid', 'false');
-  });
-
-  it("leaves the connected server's reachability to the account", async () => {
-    mockApp();
-    localStorage.setItem('kl:serverUrl', 'http://192.168.1.5:3000');
-    serverDown();
-    render(Settings);
-    expect(await screen.findByRole('alert')).toHaveTextContent('Failed to fetch');
-    await new Promise((r) => setTimeout(r, 600));
-    expect(screen.getAllByText('Failed to fetch')).toHaveLength(1);
-    expect(serverUrlBox()).toHaveAttribute('aria-invalid', 'false');
-  });
-
-  it('says why a server would not connect', async () => {
-    const user = userEvent.setup();
-    mockApp();
-    // A server from before accounts: the route falls through to its page.
-    fakeServer(() => new Response('<!doctype html>', { headers: { 'Content-Type': 'text/html' } }));
-    render(Settings);
-    await user.type(serverUrlBox(), '192.168.1.5:3000{Enter}');
-    expect(
-      await screen.findByText(
-        'Not a konigslibrary server, or an outdated one',
-        {},
-        { timeout: 2000 }
-      )
-    ).toBeInTheDocument();
-    expect(serverUrlBox()).toHaveAttribute('aria-invalid', 'true');
-    expect(nav.goto).not.toHaveBeenCalled();
-    expect(localStorage.getItem('kl:serverUrl')).toBeNull();
-  });
-
-  // The address is checked as it's typed; this server passes that, then stops.
-  it('says why a server that was up would not connect', async () => {
-    const user = userEvent.setup();
-    mockApp();
-    let up = true;
-    const fetch = fakeServer(() =>
-      up ? json({ needed: false }) : new Response('', { status: 500 })
-    );
-    render(Settings);
-    await user.type(serverUrlBox(), '192.168.1.5:3000');
-    await vi.waitFor(() => expect(fetch).toHaveBeenCalled(), { timeout: 2000 });
-    up = false;
-    await user.click(screen.getByRole('button', { name: /^connect/ }));
-    expect(
-      await screen.findByText('Server responded with 500', {}, { timeout: 2000 })
-    ).toBeInTheDocument();
-    expect(nav.goto).not.toHaveBeenCalled();
-  });
-
-  it('clears the address', async () => {
-    const user = userEvent.setup();
-    mockApp();
-    localStorage.setItem('kl:serverUrl', 'http://192.168.1.5:3000');
-    fakeServer(() => json({ entries: [], next: null }));
-    render(Settings);
-    expect(serverUrlBox()).toHaveValue('http://192.168.1.5:3000');
-    await user.click(screen.getByRole('button', { name: 'Clear' }));
-    expect(serverUrlBox()).toHaveValue('');
-    expect(serverUrlBox()).toHaveFocus();
+    expect(await screen.findByText('ann')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'switch…' }));
+    await user.click(screen.getByRole('button', { name: 'Edit 192.168.1.5:3000' }));
+    await user.click(screen.getByRole('button', { name: /remove/ }));
+    await user.click(screen.getByRole('button', { name: 'remove' }));
+    expect(screen.queryByText('ann')).not.toBeInTheDocument();
+    expect(screen.getByText('Not connected to a server')).toBeInTheDocument();
   });
 });
