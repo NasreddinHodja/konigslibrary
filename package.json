@@ -60,7 +60,7 @@
     "@sveltejs/kit": "^2.70.3",
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tailwindcss/vite": "^4.3.5",
-    "@tauri-apps/cli": "^2.12.6",
+    "@tauri-apps/cli": "^2.13.0",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/svelte": "^5.4.2",
     "@testing-library/user-event": "^14.6.13",
@@ -84,8 +84,8 @@
   },
   "dependencies": {
     "@sveltejs/mcp": "^0.1.31",
-    "@tanstack/svelte-virtual": "^3.13.54",
-    "@tauri-apps/api": "^2.12.5",
+    "@tanstack/svelte-virtual": "^3.13.55",
+    "@tauri-apps/api": "^2.13.0",
     "@tauri-apps/plugin-dialog": "^2.8.4",
     "@tauri-apps/plugin-opener": "^2.7.3",
     "embla-carousel": "^8.6.0"
