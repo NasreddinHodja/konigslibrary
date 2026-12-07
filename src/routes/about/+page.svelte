@@ -227,4 +227,29 @@
       GNU GPL 2.0 or later
     </a>.
   </p>
+  <p class="leading-relaxed">
+    The screenshots show
+    <a href="https://fodongo.ca" class="text-ink underline hover:text-hi">
+      Fodongo: A Free-Culture Comics Zine
+    </a>
+    issues 23 to 25, by Jectoons, BootlegPotato, Pentaro, Amelie Shypilova, Maritza Campos, Matheus Serpa
+    Machado and Juanele Tamal, under the
+    <a href="https://artlibre.org/licence/lal/en/" class="text-ink underline hover:text-hi">
+      Free Art License 1.3
+    </a>
+    and
+    <a
+      href="https://creativecommons.org/licenses/by-sa/4.0/"
+      class="text-ink underline hover:text-hi"
+    >
+      CC BY-SA 4.0
+    </a>, and
+    <a href="https://randomvignettes.jectoons.net" class="text-ink underline hover:text-hi">
+      Random Vignettes
+    </a>
+    season 1 by Jectoons, under
+    <a href="https://creativecommons.org/licenses/by/4.0/" class="text-ink underline hover:text-hi">
+      CC BY 4.0
+    </a>. The screenshots themselves are under the same terms.
+  </p>
 </div>

@@ -85,3 +85,6 @@ AUDIT.org
 
 # lighthouse (lhci autorun)
 /.lighthouseci/
+
+# screenshot library (scripts/screenshots.js)
+/shots-library/

@@ -82,3 +82,7 @@ Coverage in October 2026: 92% of the Rust crates' lines, 76% of the frontend's; 
 =bun run coverage:rust= needs =cargo-llvm-cov= and the =llvm-tools-preview= component.
 
 The budgets run on the public site's build: =STATIC_BUILD=1 bun run build=, then =bun scripts/bundle-budget.js= and =bunx lhci autorun=. Lighthouse needs Chrome or Chromium, through =CHROME_PATH= if it isn't found.
+
+* Screenshots
+
+=SHOTS_LIBRARY=<folder> bun run screenshots= takes them from the app, with Playwright's Chromium, out of a library laid out as [[file:docs/guide/library.org][library.org]] says; =SHOTS_MANGA= picks the manga they open, or else the first with a cover. It writes =static/help/= (the About page's and the README's, also the PWA manifest's and the AppStream metainfo's) in dusk, and =docs/shots/=: =og.png=, the public site's link preview, and =social.png=, uploaded by hand as the repo's social preview, dawn's desktop and dusk's phone in the app's panels. =docs/shots/= stays out of =static/=, which every build ships. The library is public domain or freely licensed manga, never anything else, since these are published.

@@ -25,5 +25,42 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "/help/home-desktop.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "The library"
+    },
+    {
+      "src": "/help/reader-desktop.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Reading a chapter"
+    },
+    {
+      "src": "/help/home-mobile.jpeg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "The library"
+    },
+    {
+      "src": "/help/manga-mobile.jpeg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "A manga's chapters"
+    },
+    {
+      "src": "/help/reader-mobile.jpeg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Reading a chapter"
+    }
   ]
 }

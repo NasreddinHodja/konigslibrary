@@ -4,7 +4,11 @@
 
 Manga reader for ZIP and CBZ archives. Runs in the browser, as a desktop or Android app (Tauri), or as a self-hosted server you read from anywhere: Docker for amd64 and arm64, or a Linux service that updates itself.
 
+#+html: <p align="center"><img src="docs/shots/og.png" alt="konigslibrary on the desktop and on a phone"></p>
+
 #+html: <p align="center"><img src="static/help/home-mobile.jpeg" alt="Mobile home" width="260">&nbsp;&nbsp;<img src="static/help/manga-mobile.jpeg" alt="Mobile manga detail" width="260">&nbsp;&nbsp;<img src="static/help/reader-mobile.jpeg" alt="Mobile reader" width="260"></p>
+
+Screenshots show [[https://fodongo.ca][Fodongo: A Free-Culture Comics Zine]] issues 23 to 25, by Jectoons, BootlegPotato, Pentaro, Amelie Shypilova, Maritza Campos, Matheus Serpa Machado and Juanele Tamal, under the [[https://artlibre.org/licence/lal/en/][Free Art License 1.3]] and [[https://creativecommons.org/licenses/by-sa/4.0/][CC BY-SA 4.0]], and [[https://randomvignettes.jectoons.net][Random Vignettes]] season 1 by Jectoons, under [[https://creativecommons.org/licenses/by/4.0/][CC BY 4.0]]. The screenshots themselves are under the same terms.
 
 * Documentation
 

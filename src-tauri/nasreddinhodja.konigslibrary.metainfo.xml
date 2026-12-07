@@ -15,6 +15,20 @@
     </p>
   </description>
   <launchable type="desktop-id">konigslibrary.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/NasreddinHodja/konigslibrary/main/static/help/home-desktop.png</image>
+      <caption>The library</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/NasreddinHodja/konigslibrary/main/static/help/manga-desktop.png</image>
+      <caption>A manga's chapters</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/NasreddinHodja/konigslibrary/main/static/help/reader-desktop.png</image>
+      <caption>Reading a chapter</caption>
+    </screenshot>
+  </screenshots>
   <url type="homepage">https://github.com/NasreddinHodja/konigslibrary</url>
   <url type="bugtracker">https://github.com/NasreddinHodja/konigslibrary/issues</url>
 </component>
