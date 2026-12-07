@@ -18,11 +18,11 @@
 </script>
 
 {#if href}
-  <a {href} class={linkClass}
-    ><span class={iconClass}><Icon name="back" size={18} /></span>{label}</a
-  >
+  <a {href} class={linkClass}>
+    <span class={iconClass}><Icon name="back" size={18} /></span>{label}
+  </a>
 {:else}
-  <button class={linkClass} {onclick}
-    ><span class={iconClass}><Icon name="back" size={18} /></span>{label}</button
-  >
+  <button class={linkClass} {onclick}>
+    <span class={iconClass}><Icon name="back" size={18} /></span>{label}
+  </button>
 {/if}

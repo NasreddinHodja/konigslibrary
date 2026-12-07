@@ -206,13 +206,14 @@
     <span
       aria-hidden="true"
       class="pointer-events-none absolute inset-x-0 top-0 flex items-baseline"
-      ><span class="invisible">&nbsp;</span><span class="flex-1 border-b border-dotted border-ink3"
-      ></span></span
     >
+      <span class="invisible">&nbsp;</span><span class="flex-1 border-b border-dotted border-ink3"
+      ></span>
+    </span>
     <span class="relative shrink-0 bg-bg pr-2 text-dim">{key}</span>
-    <span class="ml-4 min-w-0 flex-1 text-right wrap-break-word"
-      ><span class="relative bg-bg pl-2">{value}</span></span
-    >
+    <span class="ml-4 min-w-0 flex-1 text-right wrap-break-word">
+      <span class="relative bg-bg pl-2">{value}</span>
+    </span>
   </div>
 {/snippet}
 
@@ -223,26 +224,31 @@
       <!-- The fade is local: only tags added by more fade in, not the list as
            it loads; less fades them out as the row shrinks. The comma fades
            with its tag. -->
-      <span
-        >{#each meta.tags.slice(0, tagsExpanded ? TAGS_EXPANDED : TAGS_COLLAPSED) as tag, i (tag)}<span
+      <span>
+        {#each meta.tags.slice(0, tagsExpanded ? TAGS_EXPANDED : TAGS_COLLAPSED) as tag, i (tag)}<span
             class="transition-opacity duration-(--duration-anim) ease-out {tagsFading &&
             i >= TAGS_COLLAPSED
               ? 'opacity-0'
               : ''}"
             in:fade={{ duration: ANIM_DURATION, easing: ANIM_EASE }}
-            >{i > 0 ? ', ' : ''}<span>{tag}</span></span
-          >{/each}</span
-      >
+          >
+            {i > 0 ? ', ' : ''}<span>{tag}</span>
+          </span>{/each}
+      </span>
       {#if tagsExpanded}
         <button
           class="hit relative cursor-pointer text-ink hover:text-hi hover:underline"
-          onclick={collapseTags}>less</button
+          onclick={collapseTags}
         >
+          less
+        </button>
       {:else if meta.tags.length > TAGS_COLLAPSED}
         <button
           class="hit relative cursor-pointer text-ink hover:text-hi hover:underline"
-          onclick={expandTags}>more</button
+          onclick={expandTags}
         >
+          more
+        </button>
       {/if}
     {:else}
       <span class="text-dim">—</span>
@@ -277,9 +283,9 @@
         <Button variant="primary" class="w-full" onclick={resume}>{resumeLabel}</Button>
       {/if}
       {#if canDownload}
-        <Button class="w-full" onclick={() => (confirmingDownload = true)}
-          ><Icon name="download" /> download</Button
-        >
+        <Button class="w-full" onclick={() => (confirmingDownload = true)}>
+          <Icon name="download" /> download
+        </Button>
       {/if}
     </div>
   {/if}
@@ -387,11 +393,9 @@
             ? 'newest first: sort oldest first'
             : 'oldest first: sort newest first'}
         >
-          <span class="flex items-center gap-2"
-            ><Icon name={descending ? 'down' : 'up'} size={18} />{descending
-              ? 'newest'
-              : 'oldest'}</span
-          >
+          <span class="flex items-center gap-2">
+            <Icon name={descending ? 'down' : 'up'} size={18} />{descending ? 'newest' : 'oldest'}
+          </span>
         </button>
       {/snippet}
       {@render chapterGrid()}

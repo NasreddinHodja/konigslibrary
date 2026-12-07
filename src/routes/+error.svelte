@@ -9,7 +9,8 @@
     <a
       href="/"
       class="hit relative flex h-8 items-center border border-ink px-3 text-ink hover:bg-ink hover:text-bg"
-      >reload</a
     >
+      reload
+    </a>
   </div>
 </div>

@@ -179,8 +179,9 @@
         {/if}
       </div>
       <div>
-        <Button variant="text" onclick={() => (confirmingReset = true)}>forgot the password?</Button
-        >
+        <Button variant="text" onclick={() => (confirmingReset = true)}>
+          forgot the password?
+        </Button>
       </div>
     </div>
   {/if}

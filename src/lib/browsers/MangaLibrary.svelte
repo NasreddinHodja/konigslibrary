@@ -717,8 +717,10 @@
       <button
         class="{WORD_BUTTON} size-8 shrink-0 pointer-coarse:size-10"
         onclick={stopSelecting}
-        aria-label="Cancel selection"><Icon name="close" /></button
+        aria-label="Cancel selection"
       >
+        <Icon name="close" />
+      </button>
       <span class="tabular-nums">{selectedRows.length} selected</span>
       <span class="ml-auto flex items-center gap-3">
         <Button variant="text" onclick={selectAll}>all</Button>
@@ -736,8 +738,9 @@
       </span>
     {:else}
       <h1 class="text-2xl">library</h1>
-      {#if tabs.length === 1 && serverEnabled}<span class="text-ink">{@render serverDot()}</span
-        >{/if}
+      {#if tabs.length === 1 && serverEnabled}<span class="text-ink">
+          {@render serverDot()}
+        </span>{/if}
       <span class="ml-auto flex items-center gap-3">
         <!-- Here while anything downloads or waits to: its toast can be closed,
              and the notification's button is out of sight. -->

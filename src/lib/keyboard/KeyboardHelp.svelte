@@ -37,8 +37,9 @@
           <span>{binding.label}</span>
           <div class="flex gap-1">
             {#each binding.keys as key (key)}
-              <kbd class="min-w-7 border border-ink px-1 text-center text-ink">{formatKey(key)}</kbd
-              >
+              <kbd class="min-w-7 border border-ink px-1 text-center text-ink">
+                {formatKey(key)}
+              </kbd>
             {/each}
           </div>
         </div>
@@ -47,8 +48,8 @@
   {/each}
 
   <p class="text-dim">
-    Change them in <a href="/settings" class="text-ink underline hover:text-hi" onclick={onclose}
-      >Settings</a
-    >
+    Change them in <a href="/settings" class="text-ink underline hover:text-hi" onclick={onclose}>
+      Settings
+    </a>
   </p>
 </Modal>

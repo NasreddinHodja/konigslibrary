@@ -199,13 +199,13 @@
           <Btn kind="text"><Icon name="refresh" /></Btn>
         </span>
       </div>
-      <label class="flex items-center gap-2 border border-(--ink) px-2 text-(--ink)"
-        ><Icon name="search" /><input
+      <label class="flex items-center gap-2 border border-(--ink) px-2 text-(--ink)">
+        <Icon name="search" /><input
           class="h-8 w-full min-w-0 bg-transparent text-(--fg) placeholder:text-(--dim) focus-visible:outline-none! pointer-coarse:h-10"
           placeholder="search library"
           aria-label="search library"
-        /></label
-      >
+        />
+      </label>
       <Switch
         label="source"
         options={[
@@ -402,9 +402,9 @@
                     <Icon name={slot} set={name} scale={1} />
                     <Icon name={slot} set={name} scale="app" />
                     <Icon name={slot} set={name} scale="app" target={48} />
-                    <span class="flex items-center gap-2 border border-(--ink) px-2"
-                      ><Icon name={slot} set={name} scale="app" target={16} />{slot}</span
-                    >
+                    <span class="flex items-center gap-2 border border-(--ink) px-2">
+                      <Icon name={slot} set={name} scale="app" target={16} />{slot}
+                    </span>
                   </span>
                 </td>
               {/each}
@@ -639,9 +639,9 @@
           />
           <div class="absolute inset-0 flex flex-col gap-4 overflow-y-auto p-3 pt-40 pb-24">
             <div class="flex flex-col gap-3 p-3 {PANEL}">
-              <a href="#top" class="flex w-fit items-center gap-2 {LINK}"
-                ><Icon name="back" /> library</a
-              >
+              <a href="#top" class="flex w-fit items-center gap-2 {LINK}">
+                <Icon name="back" /> library
+              </a>
               <h1 class={TITLE}>Berserk Flame</h1>
               <div class="flex gap-3">
                 <div class="w-28 shrink-0 border-3 border-double border-(--ink)">
@@ -663,13 +663,13 @@
                 <h2>chapters (24)</h2>
                 <Btn kind="text"><Icon name="down" /> newest</Btn>
               </div>
-              <label class="flex items-center gap-2 border border-(--ink) px-2 text-(--ink)"
-                ><Icon name="search" /><input
+              <label class="flex items-center gap-2 border border-(--ink) px-2 text-(--ink)">
+                <Icon name="search" /><input
                   class="h-8 w-full min-w-0 bg-transparent text-(--fg) placeholder:text-(--dim) focus-visible:outline-none! pointer-coarse:h-10"
                   placeholder="search chapters"
                   aria-label="search chapters"
-                /></label
-              >
+                />
+              </label>
               <div class="grid grid-cols-4 gap-2">
                 {#each { length: 8 }, i (i)}
                   {@render chapterTile(24 - i, i === 3, pages[i % 4])}
@@ -715,9 +715,9 @@
               value={mode}
               onpick={(k) => (mode = k)}
             />
-            <a href="#top" class="flex items-center gap-2 self-center {LINK}"
-              ><Icon name="settings" /> settings</a
-            >
+            <a href="#top" class="flex items-center gap-2 self-center {LINK}">
+              <Icon name="settings" /> settings
+            </a>
           </div>
         </Phone>
 
@@ -725,9 +725,9 @@
           <div class="absolute inset-0 overflow-y-auto pb-20">
             <div class="flex flex-col gap-4 p-3">
               <div class="flex flex-col gap-3 p-3 {PANEL}">
-                <a href="#top" class="flex w-fit items-center gap-2 {LINK}"
-                  ><Icon name="back" /> back</a
-                >
+                <a href="#top" class="flex w-fit items-center gap-2 {LINK}">
+                  <Icon name="back" /> back
+                </a>
                 <h1 class={TITLE}>settings</h1>
                 <p class="flex flex-wrap gap-x-4">
                   {#each ['library', 'server', 'theme', 'diagnostics'] as s (s)}
