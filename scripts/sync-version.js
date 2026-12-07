@@ -22,12 +22,17 @@ writeFileSync('src-tauri/tauri.conf.json', JSON.stringify(tauriConf, null, 2) + 
 const cargo = readFileSync('src-tauri/Cargo.toml', 'utf8');
 writeFileSync('src-tauri/Cargo.toml', cargo.replace(/^version = ".*"/m, `version = "${version}"`));
 
-// Cargo.lock
-const lock = spawnSync(
-  'cargo',
-  ['update', '--workspace', '--offline', '--manifest-path', 'src-tauri/Cargo.toml'],
-  { stdio: 'inherit' }
-);
+// Cargo.lock: only the app's own entry changes. Offline fails when a locked
+// crate isn't in the local cache yet (one a dependency bump brought in), so
+// then it reads the index.
+const updateLock = (...flags) =>
+  spawnSync(
+    'cargo',
+    ['update', '--workspace', ...flags, '--manifest-path', 'src-tauri/Cargo.toml'],
+    { stdio: 'inherit' }
+  );
+let lock = updateLock('--offline');
+if (lock.status !== 0) lock = updateLock();
 if (lock.status !== 0) {
   console.error('Could not update src-tauri/Cargo.lock');
   process.exit(1);
