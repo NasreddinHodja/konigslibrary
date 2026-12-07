@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import adapterAuto from '@sveltejs/adapter-auto';
 import adapterStatic from '@sveltejs/adapter-static';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
@@ -70,7 +69,9 @@ export default defineConfig({
           })
         : process.env.TAURI_BUILD || process.env.STATIC_BUILD
           ? adapterStatic({ fallback: 'index.html', strict: false })
-          : adapterAuto(),
+          : // Imported only here: on load it detects the platform and installs
+            // that platform's adapter, which on Vercel broke the static build.
+            (await import('@sveltejs/adapter-auto')).default(),
       csp: process.env.STATIC_BUILD ? staticCsp : undefined,
       serviceWorker: {
         register: !process.env.LOCAL_BUILD && !process.env.TAURI_BUILD
