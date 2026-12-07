@@ -1,4 +1,4 @@
-import { nativeBridge } from '$lib/utils/bridge';
+import { nativeBridge } from '#lib/utils/bridge.ts';
 
 /// A palette: background, text, and the ink for borders, links, buttons and
 /// every state. The rest is mixed from these (docs/design/system.org).

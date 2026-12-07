@@ -1,24 +1,24 @@
 <script lang="ts">
-  import Button from '$lib/ui/Button.svelte';
-  import Icon from '$lib/ui/Icon.svelte';
-  import Modal from '$lib/ui/Modal.svelte';
-  import ConfirmDialog from '$lib/ui/ConfirmDialog.svelte';
+  import Button from '#lib/ui/Button.svelte';
+  import Icon from '#lib/ui/Icon.svelte';
+  import Modal from '#lib/ui/Modal.svelte';
+  import ConfirmDialog from '#lib/ui/ConfirmDialog.svelte';
   import { goto } from '$app/navigation';
-  import { showSuccess } from '$lib/ui/toast.svelte';
-  import { errorMessage } from '$lib/utils/errors';
+  import { showSuccess } from '#lib/ui/toast.svelte.ts';
+  import { errorMessage } from '#lib/utils/errors.ts';
   import {
     forgetServer,
     getServers,
     getServerUrl,
     saveServer,
     type SavedServer
-  } from '$lib/utils/constants';
+  } from '#lib/utils/constants.ts';
   import {
     isProbeable,
     parseServerUrl,
     probeServer,
     validateAndConnect
-  } from '$lib/sources/server-connect';
+  } from '#lib/sources/server-connect.ts';
 
   // The connected server, and a switcher over the ones connected to before:
   // pick one to connect, or add or edit one in a form over it.

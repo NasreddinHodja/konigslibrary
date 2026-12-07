@@ -1,9 +1,9 @@
 <script lang="ts">
   import Icon from './Icon.svelte';
-  import { fadeOut } from '$lib/ui/transitions';
+  import { fadeOut } from '#lib/ui/transitions.ts';
   import { fade } from 'svelte/transition';
-  import { ANIM_DURATION, ANIM_EASE } from '$lib/utils/constants';
-  import { getReaderContext } from '$lib/context';
+  import { ANIM_DURATION, ANIM_EASE } from '#lib/utils/constants.ts';
+  import { getReaderContext } from '#lib/context/index.ts';
 
   let { ondismiss }: { ondismiss: () => void } = $props();
 

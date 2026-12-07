@@ -1,5 +1,5 @@
 import { SvelteMap } from 'svelte/reactivity';
-import { errorMessage } from '$lib/utils/errors';
+import { errorMessage } from '#lib/utils/errors.ts';
 
 export type Toast = {
   id: string;

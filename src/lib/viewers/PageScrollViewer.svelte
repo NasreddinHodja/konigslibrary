@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Icon from '$lib/ui/Icon.svelte';
-  import { getReaderContext } from '$lib/context';
+  import Icon from '#lib/ui/Icon.svelte';
+  import { getReaderContext } from '#lib/context/index.ts';
   import type { ViewerProps } from './types';
-  import { DEFAULT_PAGE_RATIO, reducedMotion } from '$lib/utils/constants';
-  import Loader from '$lib/ui/Loader.svelte';
-  import EndOfChapter from '$lib/chapters/EndOfChapter.svelte';
+  import { DEFAULT_PAGE_RATIO, reducedMotion } from '#lib/utils/constants.ts';
+  import Loader from '#lib/ui/Loader.svelte';
+  import EndOfChapter from '#lib/chapters/EndOfChapter.svelte';
 
   let { chapter, commands = $bindable(), ontap }: ViewerProps = $props();
 

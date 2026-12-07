@@ -3,9 +3,9 @@ import { fireEvent, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { flushSync } from 'svelte';
 import PageTurnViewer from './PageTurnViewer.svelte';
-import { loadedChapter, mountViewer } from '$lib/testing/reader';
-import { swipe, tap } from '$lib/testing/touch';
-import type { ChapterState } from '$lib/chapter-loader';
+import { loadedChapter, mountViewer } from '#lib/testing/reader.ts';
+import { swipe, tap } from '#lib/testing/touch.ts';
+import type { ChapterState } from '#lib/chapter-loader/index.ts';
 
 const W = 1000;
 

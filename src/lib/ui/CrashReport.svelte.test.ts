@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import CrashReport from './CrashReport.svelte';
 import { getToasts } from './toast.svelte';
-import { mockApp } from '$lib/testing/tauri';
+import { mockApp } from '#lib/testing/tauri.ts';
 
 /// The app, with `crash` left by the last session and `logs` on disk.
 function app(crash: string | null, logs = 'log line 42') {

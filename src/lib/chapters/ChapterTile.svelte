@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { getReaderContext } from '$lib/context';
-  import { nearViewport } from '$lib/ui/near-viewport';
-  import Skeleton from '$lib/ui/Skeleton.svelte';
+  import { getReaderContext } from '#lib/context/index.ts';
+  import { nearViewport } from '#lib/ui/near-viewport.ts';
+  import Skeleton from '#lib/ui/Skeleton.svelte';
   import { chapterThumbnail, knownThumbnail } from './thumbnails';
 
   let {

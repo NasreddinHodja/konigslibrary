@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import ShareLan from './ShareLan.svelte';
-import { mockApp } from '$lib/testing/tauri';
+import { mockApp } from '#lib/testing/tauri.ts';
 
 const URL = 'http://192.168.1.5:41000';
 

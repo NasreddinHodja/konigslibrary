@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { reducedMotion } from '$lib/utils/constants';
+  import { reducedMotion } from '#lib/utils/constants.ts';
 
   // A text spinner, in the font's own glyphs; still under reduced motion.
   const FRAMES = ['|', '/', '-', '\\'];

@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
-  import Spinner from '$lib/ui/Spinner.svelte';
-  import Button from '$lib/ui/Button.svelte';
+  import Spinner from '#lib/ui/Spinner.svelte';
+  import Button from '#lib/ui/Button.svelte';
   import { goto } from '$app/navigation';
-  import { errorMessage } from '$lib/utils/errors';
-  import { getServerUrl, isLocalServer } from '$lib/utils/constants';
-  import { checkApproval, login, setup, setupNeeded, type Approval } from '$lib/api/auth.svelte';
+  import { errorMessage } from '#lib/utils/errors.ts';
+  import { getServerUrl, isLocalServer } from '#lib/utils/constants.ts';
+  import { checkApproval, login, setup, setupNeeded, type Approval } from '#lib/api/auth.svelte.ts';
 
   // The server's own page talks to its own origin; the apps, to the server
   // set in Settings.
@@ -52,7 +52,7 @@
         const waiting = await login(username, password);
         if (waiting) return wait(waiting);
       }
-      goto('/', { replaceState: true });
+      goto('/', { replace: true });
     } catch (e) {
       error = errorMessage(e, 'Could not log in');
     } finally {
@@ -80,7 +80,7 @@
     if (Date.now() >= waitUntil) return stopWaiting('No one allowed it in time. Log in again.');
     try {
       const status = await checkApproval(approval.secret);
-      if (status === 'allowed') return goto('/', { replaceState: true });
+      if (status === 'allowed') return goto('/', { replace: true });
       if (status === 'denied') return stopWaiting('The login was denied.');
     } catch {
       // Unreachable for a moment; ask again.

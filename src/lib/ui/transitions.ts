@@ -1,5 +1,10 @@
 import { fade } from 'svelte/transition';
-import { ANIM_DURATION, ANIM_EXIT_DURATION, ANIM_EASE, ANIM_EASE_IN } from '$lib/utils/constants';
+import {
+  ANIM_DURATION,
+  ANIM_EXIT_DURATION,
+  ANIM_EASE,
+  ANIM_EASE_IN
+} from '#lib/utils/constants.ts';
 
 /// The app's exit fade.
 export const fadeOut = (node: Element) =>

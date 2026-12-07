@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { fakeServer, json } from '$lib/testing/server';
+import { fakeServer, json } from '#lib/testing/server.ts';
 
 // Whether the session was lost is module state, so each test loads the module
 // afresh.

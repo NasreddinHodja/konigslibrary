@@ -3,7 +3,7 @@
   import Modal from './Modal.svelte';
   import { onMount } from 'svelte';
   import { openUrl } from '@tauri-apps/plugin-opener';
-  import { checkForUpdate, dismissUpdate, type UpdateInfo } from '$lib/utils/update';
+  import { checkForUpdate, dismissUpdate, type UpdateInfo } from '#lib/utils/update.ts';
 
   // Offers a newer release, once per launch until it's installed. Later stops
   // asking for that version.

@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import BackLink from '$lib/ui/BackLink.svelte';
-  import { backOrHome, nativeBackOrHome } from '$lib/ui/back';
-  import { fetchDownloadLinks, DEFAULT_DOWNLOAD_LINKS } from '$lib/utils/update';
+  import BackLink from '#lib/ui/BackLink.svelte';
+  import { backOrHome, nativeBackOrHome } from '#lib/ui/back.ts';
+  import { fetchDownloadLinks, DEFAULT_DOWNLOAD_LINKS } from '#lib/utils/update.ts';
 
   let downloads = $state(DEFAULT_DOWNLOAD_LINKS);
 

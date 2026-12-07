@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeAll, beforeEach, afterEach, onTestFinished } from 'vitest';
 import { mockIPC } from '@tauri-apps/api/mocks';
 import type { InvokeArgs } from '@tauri-apps/api/core';
-import type { Reader } from '$lib/context';
-import type { LibraryEntry } from '$lib/utils/types';
-import { fakeServer, json, serverDown } from '$lib/testing/server';
-import { scrollIntoReach } from '$lib/testing/intersection';
+import type { Reader } from '#lib/context/index.ts';
+import type { LibraryEntry } from '#lib/utils/types.ts';
+import { fakeServer, json, serverDown } from '#lib/testing/server.ts';
+import { scrollIntoReach } from '#lib/testing/intersection.ts';
 
 // The library keeps module state (server status, downloads, known covers), so
 // every test loads it afresh, Testing Library included so they share Svelte.
@@ -27,9 +27,9 @@ async function renderLibrary() {
   // The setup file's cleanup belongs to the copy loaded before the reset.
   onTestFinished(cleanup);
   const { default: userEvent } = await import('@testing-library/user-event');
-  const harness = await import('$lib/testing/WithReader.svelte');
+  const harness = await import('#lib/testing/WithReader.svelte');
   const lib = await import('./MangaLibrary.svelte');
-  const toasts = await import('$lib/ui/toast.svelte');
+  const toasts = await import('#lib/ui/toast.svelte.ts');
   let reader!: Reader;
   const { unmount } = render(harness.default, {
     component: lib.default,

@@ -1,4 +1,4 @@
-import type { Reader } from '$lib/context/types';
+import type { Reader } from '#lib/context/types.ts';
 import { listOfflineManga } from './native-library';
 import { openNativeManga } from './native';
 

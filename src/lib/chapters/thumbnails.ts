@@ -1,9 +1,9 @@
 // Chapter thumbnails, made in the client from each chapter's first page: the
 // page is fetched through the manga's provider, downscaled, and the result kept
 // in IndexedDB so each chapter is only rendered once.
-import type { SourceProvider } from '$lib/sources';
-import { isLazyProvider } from '$lib/sources';
-import { createLimiter } from '$lib/utils/limit';
+import type { SourceProvider } from '#lib/sources/index.ts';
+import { isLazyProvider } from '#lib/sources/index.ts';
+import { createLimiter } from '#lib/utils/limit.ts';
 
 const WIDTH = 240;
 const CONCURRENCY = 3;

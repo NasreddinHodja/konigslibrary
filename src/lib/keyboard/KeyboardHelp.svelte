@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { getBindings, formatKey } from '$lib/keyboard/keybindings.svelte';
-  import Modal from '$lib/ui/Modal.svelte';
+  import { getBindings, formatKey } from '#lib/keyboard/keybindings.svelte.ts';
+  import Modal from '#lib/ui/Modal.svelte';
 
   let { onclose }: { onclose: () => void } = $props();
 

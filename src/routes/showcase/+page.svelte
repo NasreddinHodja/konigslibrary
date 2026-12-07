@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { reducedMotion } from '$lib/utils/constants';
+  import { reducedMotion } from '#lib/utils/constants.ts';
   import Btn from './Btn.svelte';
   import Cover from './Cover.svelte';
   import Phone from './Phone.svelte';

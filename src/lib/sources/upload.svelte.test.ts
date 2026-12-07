@@ -1,15 +1,15 @@
 import { describe, it, expect, vi, beforeAll, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { initParser } from '$lib/zip';
-import { createReader } from '$lib/context';
-import type { Reader } from '$lib/context';
-import { chapterFile } from '$lib/testing/zip';
+import { initParser } from '#lib/zip/index.ts';
+import { createReader } from '#lib/context/index.ts';
+import type { Reader } from '#lib/context/index.ts';
+import { chapterFile } from '#lib/testing/zip.ts';
 import { UploadProvider, droppedUpload, openUpload, pickedFolder } from './upload';
 
 // The parsing runs in a Web Worker, which jsdom lacks; these are the functions
 // that worker calls, run here instead.
-vi.mock('$lib/zip/worker-client', async () => {
-  const zip = await import('$lib/zip');
+vi.mock('#lib/zip/worker-client.ts', async () => {
+  const zip = await import('#lib/zip/index.ts');
   return {
     chapterEntriesWorker: zip.chapterEntries,
     extractEntryWorker: zip.extractEntry,

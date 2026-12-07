@@ -1,6 +1,6 @@
 import { invoke, convertFileSrc } from '@tauri-apps/api/core';
-import { fetchServerRawMeta, serverFileUrl } from './server';
-import type { RawMangaMeta } from '$lib/zip';
+import { fetchServerRawMeta, serverFileUrl } from './klserver';
+import type { RawMangaMeta } from '#lib/zip/index.ts';
 
 // What the downloader leaves on disk: ComicInfo.xml inside the chapter archives
 // and a cover image in the manga folder. Parsed by klparse everywhere.

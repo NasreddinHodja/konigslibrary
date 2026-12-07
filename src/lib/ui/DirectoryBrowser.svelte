@@ -3,8 +3,8 @@
   import Modal from './Modal.svelte';
   import Button from './Button.svelte';
   import Skeleton from './Skeleton.svelte';
-  import { errorMessage } from '$lib/utils/errors';
-  import { apiFetch } from '$lib/api/auth.svelte';
+  import { errorMessage } from '#lib/utils/errors.ts';
+  import { apiFetch } from '#lib/api/auth.svelte.ts';
 
   let {
     initialPath,

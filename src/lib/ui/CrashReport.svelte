@@ -4,9 +4,9 @@
   import Button from './Button.svelte';
   import Modal from './Modal.svelte';
   import { showError, showSuccess } from './toast.svelte';
-  import { isNative } from '$lib/utils/platform';
-  import { copyText } from '$lib/utils/bridge';
-  import { crashIssueUrl, readLogs, takeCrashReport } from '$lib/utils/diagnostics';
+  import { isNative } from '#lib/utils/platform.ts';
+  import { copyText } from '#lib/utils/bridge.ts';
+  import { crashIssueUrl, readLogs, takeCrashReport } from '#lib/utils/diagnostics.ts';
 
   // Offers to report the last session's crash, once. Nothing leaves the
   // device unless the reporter submits the GitHub issue it opens.

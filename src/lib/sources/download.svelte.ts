@@ -1,13 +1,13 @@
 import { invoke, Channel } from '@tauri-apps/api/core';
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-import { addToast, updateToast, removeToast, finishBatchToast } from '$lib/ui/toast.svelte';
-import type { ServerChapter } from '$lib/utils/types';
-import type { EventBus } from '$lib/events';
-import { errorMessage } from '$lib/utils/errors';
+import { addToast, updateToast, removeToast, finishBatchToast } from '#lib/ui/toast.svelte.ts';
+import type { ServerChapter } from '#lib/utils/types.ts';
+import type { EventBus } from '#lib/events/index.ts';
+import { errorMessage } from '#lib/utils/errors.ts';
 import { deleteOfflineManga } from './native-library';
-import { nativeBridge } from '$lib/utils/bridge';
-import { fetchServerChapters, fetchServerRawMeta, serverFileUrl } from '$lib/api/server';
-import { getServerToken } from '$lib/utils/constants';
+import { nativeBridge } from '#lib/utils/bridge.ts';
+import { fetchServerChapters, fetchServerRawMeta, serverFileUrl } from '#lib/api/klserver.ts';
+import { getServerToken } from '#lib/utils/constants.ts';
 
 let nextId = 0;
 

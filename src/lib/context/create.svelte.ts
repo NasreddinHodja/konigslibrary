@@ -1,12 +1,12 @@
-import type { Chapter } from '$lib/utils/types';
-import type { SourceProvider } from '$lib/sources';
-import type { MangaMeta } from '$lib/api/meta';
-import { LS_SCROLL_MODE, LS_RTL, LS_PROGRESS_PREFIX } from '$lib/utils/constants';
-import { createDefaultRegistry } from '$lib/commands';
-import { createEventBus } from '$lib/events';
-import { ViewerRegistry, scrollViewer, pageTurnViewer } from '$lib/viewers';
-import { PluginRunner } from '$lib/plugins';
-import { windowTitlePlugin } from '$lib/plugins/window-title';
+import type { Chapter } from '#lib/utils/types.ts';
+import type { SourceProvider } from '#lib/sources/index.ts';
+import type { MangaMeta } from '#lib/api/meta.ts';
+import { LS_SCROLL_MODE, LS_RTL, LS_PROGRESS_PREFIX } from '#lib/utils/constants.ts';
+import { createDefaultRegistry } from '#lib/commands/index.ts';
+import { createEventBus } from '#lib/events/index.ts';
+import { ViewerRegistry, scrollViewer, pageTurnViewer } from '#lib/viewers/index.ts';
+import { PluginRunner } from '#lib/plugins/index.ts';
+import { windowTitlePlugin } from '#lib/plugins/window-title.ts';
 import type { Reader } from './types';
 
 const browser = typeof localStorage !== 'undefined';

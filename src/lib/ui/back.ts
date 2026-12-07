@@ -5,7 +5,7 @@ import { page } from '$app/state';
 /// wherever it was opened from, or to the library when it was opened directly.
 export function backOrHome() {
   if (page.state.fromApp) history.back();
-  else goto('/', { replaceState: true });
+  else goto('/', { replace: true });
 }
 
 /// Android's system back on such a page does the same. For `$effect`.

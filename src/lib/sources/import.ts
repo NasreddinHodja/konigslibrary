@@ -1,8 +1,8 @@
 import { invoke, Channel } from '@tauri-apps/api/core';
-import { withProgressToast } from '$lib/ui/toast.svelte';
-import { mangaMetaWorker } from '$lib/zip/worker-client';
-import type { EventBus } from '$lib/events';
-import { checkChapterCount, COVER, ZIP_EXT } from '$lib/utils/constants';
+import { withProgressToast } from '#lib/ui/toast.svelte.ts';
+import { mangaMetaWorker } from '#lib/zip/worker-client.ts';
+import type { EventBus } from '#lib/events/index.ts';
+import { checkChapterCount, COVER, ZIP_EXT } from '#lib/utils/constants.ts';
 
 /// The largest file that can be imported: each is read into memory whole to
 /// cross to the backend.

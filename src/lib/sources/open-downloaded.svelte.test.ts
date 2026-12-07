@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { createReader, type Reader } from '$lib/context';
-import { FakeProvider } from '$lib/testing/reader';
-import { mockApp } from '$lib/testing/tauri';
+import { createReader, type Reader } from '#lib/context/index.ts';
+import { FakeProvider } from '#lib/testing/reader.ts';
+import { mockApp } from '#lib/testing/tauri.ts';
 import { openDownloaded } from './open-downloaded';
 
 // The reader runs an effect (saving progress), so it lives in an effect root.

@@ -1,5 +1,5 @@
-import { apiUrl } from '$lib/utils/constants';
-import { showError, showSuccess } from '$lib/ui/toast.svelte';
+import { apiUrl } from '#lib/utils/constants.ts';
+import { showError, showSuccess } from '#lib/ui/toast.svelte.ts';
 
 export type ServerStatus = 'checking' | 'online' | 'offline';
 

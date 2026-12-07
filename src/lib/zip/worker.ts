@@ -5,7 +5,7 @@
 // of it and one wasm heap per tab.
 import { chapterEntries, extractEntry, sortChapters, mangaMeta } from './index';
 import type { ChapterNumber, ZipEntry } from './index';
-import { errorMessage } from '$lib/utils/errors';
+import { errorMessage } from '#lib/utils/errors.ts';
 
 type WorkerMsg = { id: number } & (
   | { type: 'chapter'; file: File }

@@ -1,4 +1,4 @@
-import type { MangaState } from '$lib/context';
+import type { MangaState } from '#lib/context/index.ts';
 
 export const PRELOAD_AHEAD = 5;
 export const PRELOAD_BEHIND = 2;

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import Icon from '$lib/ui/Icon.svelte';
-  import { getReaderContext } from '$lib/context';
-  import { chapterLabel } from '$lib/utils/chapters';
-  import Toggle from '$lib/ui/Toggle.svelte';
-  import PagePicker from '$lib/ui/PagePicker.svelte';
+  import Icon from '#lib/ui/Icon.svelte';
+  import { getReaderContext } from '#lib/context/index.ts';
+  import { chapterLabel } from '#lib/utils/chapters.ts';
+  import Toggle from '#lib/ui/Toggle.svelte';
+  import PagePicker from '#lib/ui/PagePicker.svelte';
 
   let {
     visible,

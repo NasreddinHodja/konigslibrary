@@ -2,9 +2,9 @@
   import Icon from './Icon.svelte';
   import type { Snippet } from 'svelte';
   import { page } from '$app/state';
-  import { backOrHome } from '$lib/ui/back';
-  import UploadButton from '$lib/browsers/UploadButton.svelte';
-  import { getReaderContext } from '$lib/context';
+  import { backOrHome } from '#lib/ui/back.ts';
+  import UploadButton from '#lib/browsers/UploadButton.svelte';
+  import { getReaderContext } from '#lib/context/index.ts';
 
   let {
     active,

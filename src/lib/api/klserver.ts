@@ -1,7 +1,7 @@
-import { apiUrl } from '$lib/utils/constants';
+import { apiUrl } from '#lib/utils/constants.ts';
 import { apiFetch } from './auth.svelte';
-import type { ServerChapter } from '$lib/utils/types';
-import type { RawMangaMeta } from '$lib/zip';
+import type { ServerChapter } from '#lib/utils/types.ts';
+import type { RawMangaMeta } from '#lib/zip/index.ts';
 
 /// A file in a manga's server folder: its cover or a chapter archive.
 export function serverFileUrl(slug: string, file: string, query = ''): string {

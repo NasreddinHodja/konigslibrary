@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import Skeleton from './Skeleton.svelte';
-  import { authedSrc } from '$lib/api/authed-src.svelte';
+  import { authedSrc } from '#lib/api/authed-src.svelte.ts';
 
   let {
     src,

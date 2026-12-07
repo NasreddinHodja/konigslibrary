@@ -2,7 +2,7 @@ import { afterEach, describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import Login from './+page.svelte';
-import { fakeServer, json } from '$lib/testing/server';
+import { fakeServer, json } from '#lib/testing/server.ts';
 
 const nav = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto: nav.goto }));
@@ -59,7 +59,7 @@ describe('the login screen', () => {
     await user.type(field('username'), 'admin');
     await user.type(field('password'), 'hunter22');
     await user.click(screen.getByRole('button', { name: 'log in' }));
-    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/', { replaceState: true }));
+    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/', { replace: true }));
     expect(posted).toEqual([
       {
         path: '/api/auth/login',
@@ -74,7 +74,7 @@ describe('the login screen', () => {
     render(Login);
     await user.type(await screen.findByLabelText('username'), 'admin');
     await user.type(field('password'), 'hunter22{Enter}');
-    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/', { replaceState: true }));
+    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/', { replace: true }));
   });
 
   it('says why it could not log in, and stays', async () => {
@@ -96,7 +96,7 @@ describe('the login screen', () => {
     await user.type(field('username'), 'admin');
     await user.type(field('password'), 'hunter22');
     await user.click(screen.getByRole('button', { name: 'create account' }));
-    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/', { replaceState: true }));
+    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/', { replace: true }));
     expect(posted).toEqual([
       {
         path: '/api/auth/setup',
@@ -154,7 +154,7 @@ describe('the login screen', () => {
     await vi.advanceTimersByTimeAsync(3000);
     expect(nav.goto).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(3000);
-    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/', { replaceState: true }));
+    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/', { replace: true }));
     expect(localStorage.getItem('kl:serverToken')).toBe('tok2');
     expect(posted.filter((p) => p.path === '/api/auth/login/wait')).toEqual([
       { path: '/api/auth/login/wait', body: { secret: 'sec' } },

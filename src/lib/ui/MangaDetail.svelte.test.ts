@@ -2,14 +2,14 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import MangaDetail from './MangaDetail.svelte';
-import WithReader from '$lib/testing/WithReader.svelte';
-import { FakeProvider } from '$lib/testing/reader';
-import { fakeServer, json } from '$lib/testing/server';
-import { mockApp } from '$lib/testing/tauri';
-import { openServerManga, type SourceProvider } from '$lib/sources';
-import { cancelDownload, downloadProgress } from '$lib/sources/download.svelte';
-import type { Reader } from '$lib/context';
-import type { MangaMeta } from '$lib/api/meta';
+import WithReader from '#lib/testing/WithReader.svelte';
+import { FakeProvider } from '#lib/testing/reader.ts';
+import { fakeServer, json } from '#lib/testing/server.ts';
+import { mockApp } from '#lib/testing/tauri.ts';
+import { openServerManga, type SourceProvider } from '#lib/sources/index.ts';
+import { cancelDownload, downloadProgress } from '#lib/sources/download.svelte.ts';
+import type { Reader } from '#lib/context/index.ts';
+import type { MangaMeta } from '#lib/api/meta.ts';
 
 const chapters = [
   { name: 'chapter_0001-00', pageCount: 20 },

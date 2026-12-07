@@ -1,13 +1,13 @@
 <script lang="ts">
-  import Icon from '$lib/ui/Icon.svelte';
-  import type { IconName } from '$lib/ui/icons';
+  import Icon from '#lib/ui/Icon.svelte';
+  import type { IconName } from '#lib/ui/icons.ts';
   import { Channel } from '@tauri-apps/api/core';
   import { untrack } from 'svelte';
   import { fade, type TransitionConfig } from 'svelte/transition';
   import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-  import { getReaderContext } from '$lib/context';
-  import { openNativeManga, openServerManga } from '$lib/sources';
-  import { fetchLibraryPage } from '$lib/sources/library';
+  import { getReaderContext } from '#lib/context/index.ts';
+  import { openNativeManga, openServerManga } from '#lib/sources/index.ts';
+  import { fetchLibraryPage } from '#lib/sources/library.ts';
   import {
     listDeviceManga,
     listOfflineManga,
@@ -16,8 +16,13 @@
     getMangaDir,
     type FileProgress,
     type Origin
-  } from '$lib/sources/native-library';
-  import { fetchNativeMeta, fetchServerMeta, serverCoverUrl, type CardMeta } from '$lib/api/meta';
+  } from '#lib/sources/native-library.ts';
+  import {
+    fetchNativeMeta,
+    fetchServerMeta,
+    serverCoverUrl,
+    type CardMeta
+  } from '#lib/api/meta.ts';
   import {
     startDownload,
     saveMangas,
@@ -25,13 +30,13 @@
     cancelAllDownloads,
     downloadProgress,
     downloadsDiscarding
-  } from '$lib/sources/download.svelte';
+  } from '#lib/sources/download.svelte.ts';
   import {
     serverStatus,
     watchServer,
     checkServer,
     reportServerFailure
-  } from '$lib/sources/connection.svelte';
+  } from '#lib/sources/connection.svelte.ts';
   import {
     isLocalServer,
     getServerUrl,
@@ -39,8 +44,8 @@
     ANIM_EASE,
     ANIM_EXIT_DURATION,
     ANIM_EASE_IN
-  } from '$lib/utils/constants';
-  import { isNative } from '$lib/utils/platform';
+  } from '#lib/utils/constants.ts';
+  import { isNative } from '#lib/utils/platform.ts';
   import {
     showError,
     addToast,
@@ -48,15 +53,15 @@
     toastId,
     withProgressToast,
     finishBatchToast
-  } from '$lib/ui/toast.svelte';
-  import { describeOpenFileError } from '$lib/utils/errors';
-  import ListPanel from '$lib/ui/ListPanel.svelte';
-  import Skeleton from '$lib/ui/Skeleton.svelte';
-  import ConfirmDialog from '$lib/ui/ConfirmDialog.svelte';
-  import Button from '$lib/ui/Button.svelte';
-  import Spinner from '$lib/ui/Spinner.svelte';
+  } from '#lib/ui/toast.svelte.ts';
+  import { describeOpenFileError } from '#lib/utils/errors.ts';
+  import ListPanel from '#lib/ui/ListPanel.svelte';
+  import Skeleton from '#lib/ui/Skeleton.svelte';
+  import ConfirmDialog from '#lib/ui/ConfirmDialog.svelte';
+  import Button from '#lib/ui/Button.svelte';
+  import Spinner from '#lib/ui/Spinner.svelte';
   import MangaCard from './MangaCard.svelte';
-  import { TILE_GRID_CLASS } from '$lib/ui/tile-grid';
+  import { TILE_GRID_CLASS } from '#lib/ui/tile-grid.ts';
   import LoadMore from './LoadMore.svelte';
   import { forgetMeta, rememberMeta } from './cover-queue';
 

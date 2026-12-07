@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { PluginRunner } from './runner';
-import { createEventBus } from '$lib/events/bus';
-import type { Reader } from '$lib/context/types';
+import { createEventBus } from '#lib/events/bus.ts';
+import type { Reader } from '#lib/context/types.ts';
 
 function makeReader(): Reader {
   const events = createEventBus();

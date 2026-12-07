@@ -1,11 +1,11 @@
 import { untrack } from 'svelte';
 import { SvelteMap } from 'svelte/reactivity';
-import type { Reader } from '$lib/context';
-import type { BulkPageProvider, LazyPageProvider } from '$lib/sources';
-import { isLazyProvider } from '$lib/sources';
+import type { Reader } from '#lib/context/index.ts';
+import type { BulkPageProvider, LazyPageProvider } from '#lib/sources/index.ts';
+import { isLazyProvider } from '#lib/sources/index.ts';
 import { PRELOAD_AHEAD, PRELOAD_BEHIND } from './preloader.svelte';
-import { showError } from '$lib/ui/toast.svelte';
-import { errorMessage } from '$lib/utils/errors';
+import { showError } from '#lib/ui/toast.svelte.ts';
+import { errorMessage } from '#lib/utils/errors.ts';
 
 export type ChapterState = {
   readonly pageUrls: string[];

@@ -1,5 +1,5 @@
-import type { CardMeta } from '$lib/api/meta';
-import { createLimiter } from '$lib/utils/limit';
+import type { CardMeta } from '#lib/api/meta.ts';
+import { createLimiter } from '#lib/utils/limit.ts';
 
 const limit = createLimiter(2);
 

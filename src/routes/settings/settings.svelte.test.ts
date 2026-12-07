@@ -3,11 +3,11 @@ import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { fireEvent } from '@testing-library/svelte';
 import Settings from './+page.svelte';
-import { resetBindings, resolveKey } from '$lib/keyboard/keybindings.svelte';
-import { applyTheme, PRESETS } from '$lib/theme';
-import { getToasts } from '$lib/ui/toast.svelte';
-import { fakeServer, json } from '$lib/testing/server';
-import { mockApp } from '$lib/testing/tauri';
+import { resetBindings, resolveKey } from '#lib/keyboard/keybindings.svelte.ts';
+import { applyTheme, PRESETS } from '#lib/theme/index.ts';
+import { getToasts } from '#lib/ui/toast.svelte.ts';
+import { fakeServer, json } from '#lib/testing/server.ts';
+import { mockApp } from '#lib/testing/tauri.ts';
 
 // SvelteKit's router isn't running: navigation is recorded, and the page
 // state is what the test sets.
@@ -65,7 +65,7 @@ describe('settings on the web', () => {
       const user = userEvent.setup();
       render(Settings);
       await user.click(screen.getByRole('button', { name: /back/ }));
-      expect(nav.goto).toHaveBeenCalledWith('/', { replaceState: true });
+      expect(nav.goto).toHaveBeenCalledWith('/', { replace: true });
     });
 
     it('goes back when the app opened it', async () => {

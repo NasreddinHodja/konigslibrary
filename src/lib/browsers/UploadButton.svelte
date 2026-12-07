@@ -1,14 +1,14 @@
 <script lang="ts">
-  import Icon from '$lib/ui/Icon.svelte';
+  import Icon from '#lib/ui/Icon.svelte';
   import { convertFileSrc } from '@tauri-apps/api/core';
-  import { getReaderContext } from '$lib/context';
-  import { openNativeManga } from '$lib/sources';
-  import { openUpload, pickedFolder } from '$lib/sources/upload';
-  import { importFiles, importFolder, nameForFiles } from '$lib/sources/import';
-  import { showError } from '$lib/ui/toast.svelte';
-  import { ZIP_EXT } from '$lib/utils/constants';
-  import { isAndroid, isNative } from '$lib/utils/platform';
-  import { describeOpenFileError } from '$lib/utils/errors';
+  import { getReaderContext } from '#lib/context/index.ts';
+  import { openNativeManga } from '#lib/sources/index.ts';
+  import { openUpload, pickedFolder } from '#lib/sources/upload.ts';
+  import { importFiles, importFolder, nameForFiles } from '#lib/sources/import.ts';
+  import { showError } from '#lib/ui/toast.svelte.ts';
+  import { ZIP_EXT } from '#lib/utils/constants.ts';
+  import { isAndroid, isNative } from '#lib/utils/platform.ts';
+  import { describeOpenFileError } from '#lib/utils/errors.ts';
 
   let {
     isDragOver = false,

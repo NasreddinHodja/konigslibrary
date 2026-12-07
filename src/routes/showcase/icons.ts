@@ -1,4 +1,4 @@
-import { ICONS } from '$lib/ui/icons';
+import { ICONS } from '#lib/ui/icons.ts';
 import { COZETTE } from './cozette';
 
 // The icon sets tried here. Unifont and Siji were tried too; Cozette won

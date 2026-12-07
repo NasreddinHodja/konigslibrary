@@ -140,7 +140,7 @@ files.
 - **Limits reset on restart.** Failure counts are kept in memory.
 - **Bearer tokens in `localStorage`.** A script injected into the apps or the
   hosted web reader could read them. Their CSPs (`src-tauri/tauri.conf.json`;
-  `svelte.config.js` and `vercel.json`) allow only their own scripts, but let
+  `vite.config.ts` and `vercel.json`) allow only their own scripts, but let
   them connect to any server, since that's where the user's library is.
 - **No second factor.**
 

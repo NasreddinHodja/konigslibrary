@@ -1,4 +1,4 @@
-import { getServerToken, setServer } from '$lib/utils/constants';
+import { getServerToken, setServer } from '#lib/utils/constants.ts';
 
 /// Whether a typed host is on the local network: an IP address, `localhost`,
 /// a name without dots (IPv6 addresses have none), or an mDNS `.local` name.

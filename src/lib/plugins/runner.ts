@@ -1,4 +1,4 @@
-import type { Reader } from '$lib/context';
+import type { Reader } from '#lib/context/index.ts';
 import type { Plugin } from './types';
 
 export class PluginRunner {

@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/svelte';
 import CoverThumbnail from './CoverThumbnail.svelte';
-import { fakeServer } from '$lib/testing/server';
+import { fakeServer } from '#lib/testing/server.ts';
 
 const SERVER = 'http://192.168.1.5:3000';
 const COVER = `${SERVER}/api/library/berserk/cover.png`;

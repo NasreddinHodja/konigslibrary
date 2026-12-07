@@ -10,7 +10,7 @@ import {
   initParser
 } from './index';
 import { max_chapters } from './wasm/klwasm.js';
-import { MAX_CHAPTERS } from '$lib/utils/constants';
+import { MAX_CHAPTERS } from '#lib/utils/constants.ts';
 
 // Exercises the browser parser end to end: the same wasm module the reader
 // loads, driven through the same byte-range plumbing. The Rust unit tests in

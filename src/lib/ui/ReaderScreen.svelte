@@ -1,15 +1,15 @@
 <script lang="ts">
-  import { fadeOut, fadeInAfter } from '$lib/ui/transitions';
-  import type { ViewerCommands } from '$lib/commands';
-  import type { PinchZoomController } from '$lib/utils/pinch-zoom-controller.svelte';
-  import { getReaderContext } from '$lib/context';
-  import { useChapter } from '$lib/chapter-loader';
-  import { isNative } from '$lib/utils/platform';
-  import { nativeBridge } from '$lib/utils/bridge';
-  import { readerActive } from '$lib/ui/reader-active.svelte';
-  import ReaderHud from '$lib/ui/ReaderHud.svelte';
-  import ReaderTutorial from '$lib/ui/ReaderTutorial.svelte';
-  import PinchZoomOverlay from '$lib/viewers/PinchZoomOverlay.svelte';
+  import { fadeOut, fadeInAfter } from '#lib/ui/transitions.ts';
+  import type { ViewerCommands } from '#lib/commands/index.ts';
+  import type { PinchZoomController } from '#lib/utils/pinch-zoom-controller.svelte.ts';
+  import { getReaderContext } from '#lib/context/index.ts';
+  import { useChapter } from '#lib/chapter-loader/index.ts';
+  import { isNative } from '#lib/utils/platform.ts';
+  import { nativeBridge } from '#lib/utils/bridge.ts';
+  import { readerActive } from '#lib/ui/reader-active.svelte.ts';
+  import ReaderHud from '#lib/ui/ReaderHud.svelte';
+  import ReaderTutorial from '#lib/ui/ReaderTutorial.svelte';
+  import PinchZoomOverlay from '#lib/viewers/PinchZoomOverlay.svelte';
 
   let {
     el = $bindable<HTMLDivElement | undefined>(undefined),

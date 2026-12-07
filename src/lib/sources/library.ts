@@ -1,9 +1,9 @@
-import type { Chapter, LibraryEntry, Page, ServerChapter } from '$lib/utils/types';
-import { apiUrl, usesBearer } from '$lib/utils/constants';
+import type { Chapter, LibraryEntry, Page, ServerChapter } from '#lib/utils/types.ts';
+import { apiUrl, usesBearer } from '#lib/utils/constants.ts';
 import type { BulkPageProvider, LazyPageProvider, PageResult, SourceProvider } from './types';
-import { fetchServerMeta, type MangaMeta } from '$lib/api/meta';
-import { fetchServerChapters } from '$lib/api/server';
-import { apiFetch, imageObjectUrl } from '$lib/api/auth.svelte';
+import { fetchServerMeta, type MangaMeta } from '#lib/api/meta.ts';
+import { fetchServerChapters } from '#lib/api/klserver.ts';
+import { apiFetch, imageObjectUrl } from '#lib/api/auth.svelte.ts';
 
 /// A manga in the server's library. Its pages come as plain URLs on the
 /// server's own page, whose cookie `<img>` sends (`ServerUrlProvider`), and as

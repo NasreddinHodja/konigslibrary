@@ -1,11 +1,11 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
-  import Button from '$lib/ui/Button.svelte';
-  import ConfirmDialog from '$lib/ui/ConfirmDialog.svelte';
-  import Skeleton from '$lib/ui/Skeleton.svelte';
+  import Button from '#lib/ui/Button.svelte';
+  import ConfirmDialog from '#lib/ui/ConfirmDialog.svelte';
+  import Skeleton from '#lib/ui/Skeleton.svelte';
   import { goto } from '$app/navigation';
-  import { showError, showSuccess } from '$lib/ui/toast.svelte';
-  import { errorMessage } from '$lib/utils/errors';
+  import { showError, showSuccess } from '#lib/ui/toast.svelte.ts';
+  import { errorMessage } from '#lib/utils/errors.ts';
   import {
     changePassword,
     decideLogin,
@@ -16,7 +16,7 @@
     revokeSession,
     type Session,
     type WaitingLogin
-  } from '$lib/api/auth.svelte';
+  } from '#lib/api/auth.svelte.ts';
 
   /// `null` once known to be logged out.
   let me: { username: string | null } | null | undefined = $state(undefined);

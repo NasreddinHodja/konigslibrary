@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { fadeOut } from '$lib/ui/transitions';
+  import { fadeOut } from '#lib/ui/transitions.ts';
 
   let { onclick }: { onclick: () => void } = $props();
 </script>

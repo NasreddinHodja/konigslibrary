@@ -1,13 +1,13 @@
 import { render } from '@testing-library/svelte';
 import { flushSync } from 'svelte';
 import type { Component } from 'svelte';
-import type { Reader } from '$lib/context';
-import type { ChapterState } from '$lib/chapter-loader';
-import type { ViewerCommands } from '$lib/commands';
-import type { BulkPageProvider } from '$lib/sources';
-import type { Chapter } from '$lib/utils/types';
-import type { MangaMeta } from '$lib/api/meta';
-import type { ViewerProps } from '$lib/viewers/types';
+import type { Reader } from '#lib/context/index.ts';
+import type { ChapterState } from '#lib/chapter-loader/index.ts';
+import type { ViewerCommands } from '#lib/commands/index.ts';
+import type { BulkPageProvider } from '#lib/sources/index.ts';
+import type { Chapter } from '#lib/utils/types.ts';
+import type { MangaMeta } from '#lib/api/meta.ts';
+import type { ViewerProps } from '#lib/viewers/types.ts';
 import ReaderHarness from './ReaderHarness.svelte';
 
 /// A provider that only lists `chapters`; viewers get their pages from the

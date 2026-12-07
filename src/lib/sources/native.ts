@@ -1,9 +1,9 @@
 import { invoke } from '@tauri-apps/api/core';
-import type { Chapter } from '$lib/utils/types';
-import { listNativeChapters, type NativeChapter } from '$lib/sources/native-library';
-import type { Reader } from '$lib/context/types';
+import type { Chapter } from '#lib/utils/types.ts';
+import { listNativeChapters, type NativeChapter } from '#lib/sources/native-library.ts';
+import type { Reader } from '#lib/context/types.ts';
 import type { LazyPageProvider } from './types';
-import { fetchNativeMeta, type MangaMeta } from '$lib/api/meta';
+import { fetchNativeMeta, type MangaMeta } from '#lib/api/meta.ts';
 
 export class NativeFilesystemProvider implements LazyPageProvider {
   readonly kind = 'native';

@@ -3,8 +3,8 @@ import { fireEvent, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { flushSync } from 'svelte';
 import PageScrollViewer from './PageScrollViewer.svelte';
-import { loadedChapter, mountViewer, pageUrls } from '$lib/testing/reader';
-import type { ChapterState } from '$lib/chapter-loader';
+import { loadedChapter, mountViewer, pageUrls } from '#lib/testing/reader.ts';
+import type { ChapterState } from '#lib/chapter-loader/index.ts';
 
 // jsdom does no layout, so the viewer's box is faked: 600 wide and 800 tall.
 // Until an image loads, a page is guessed at 1.5 times as tall as it is wide,

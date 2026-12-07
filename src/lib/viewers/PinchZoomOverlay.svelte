@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { PinchZoomController } from '$lib/utils/pinch-zoom-controller.svelte';
+  import type { PinchZoomController } from '#lib/utils/pinch-zoom-controller.svelte.ts';
 
   let { pz }: { pz: PinchZoomController } = $props();
 

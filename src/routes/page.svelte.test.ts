@@ -2,14 +2,14 @@ import { describe, it, expect, vi, beforeAll, onTestFinished } from 'vitest';
 import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import { readFileSync } from 'node:fs';
-import { initParser } from '$lib/zip';
+import { initParser } from '#lib/zip/index.ts';
 import Page from './+page.svelte';
-import WithReader from '$lib/testing/WithReader.svelte';
-import { chapterFile } from '$lib/testing/zip';
-import { FakeProvider } from '$lib/testing/reader';
-import { fakeServer, json } from '$lib/testing/server';
-import { mockApp } from '$lib/testing/tauri';
-import type { Reader } from '$lib/context';
+import WithReader from '#lib/testing/WithReader.svelte';
+import { chapterFile } from '#lib/testing/zip.ts';
+import { FakeProvider } from '#lib/testing/reader.ts';
+import { fakeServer, json } from '#lib/testing/server.ts';
+import { mockApp } from '#lib/testing/tauri.ts';
+import type { Reader } from '#lib/context/index.ts';
 
 // SvelteKit's router isn't running: history entries the page pushes are
 // recorded, and the page state stays empty.
@@ -18,8 +18,8 @@ vi.mock('$app/navigation', () => ({ pushState: nav.pushState, goto: vi.fn() }));
 vi.mock('$app/state', () => ({ page: { state: {} } }));
 
 // The parser's Web Worker, run here instead (see upload.svelte.test.ts).
-vi.mock('$lib/zip/worker-client', async () => {
-  const zip = await import('$lib/zip');
+vi.mock('#lib/zip/worker-client.ts', async () => {
+  const zip = await import('#lib/zip/index.ts');
   return {
     chapterEntriesWorker: zip.chapterEntries,
     extractEntryWorker: zip.extractEntry,
@@ -102,7 +102,7 @@ describe('the landing page', () => {
     const { render, screen, cleanup } = await import('@testing-library/svelte');
     onTestFinished(cleanup);
     const { default: FreshPage } = await import('./+page.svelte');
-    const { default: FreshWithReader } = await import('$lib/testing/WithReader.svelte');
+    const { default: FreshWithReader } = await import('#lib/testing/WithReader.svelte');
     fakeServer((url) =>
       url.pathname.endsWith('/releases/latest')
         ? json({

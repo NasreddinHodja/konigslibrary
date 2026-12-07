@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import { createReader, setReaderContext, type Reader } from '$lib/context';
+  import { createReader, setReaderContext, type Reader } from '#lib/context/index.ts';
 
   /// Mounts `component` under a real reader, the way the app's layout does,
   /// and hands the test that reader.

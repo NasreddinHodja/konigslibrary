@@ -1,5 +1,5 @@
-import { isNative } from '$lib/utils/platform';
-import type { Reader } from '$lib/context';
+import { isNative } from '#lib/utils/platform.ts';
+import type { Reader } from '#lib/context/index.ts';
 import type { Plugin } from './types';
 
 const DEFAULT_TITLE = 'konigslibrary';

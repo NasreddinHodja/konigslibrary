@@ -1,6 +1,6 @@
 import type { Component } from 'svelte';
-import type { ChapterState } from '$lib/chapter-loader';
-import type { ViewerCommands } from '$lib/commands';
+import type { ChapterState } from '#lib/chapter-loader/index.ts';
+import type { ViewerCommands } from '#lib/commands/index.ts';
 
 /// What ReaderScreen passes every viewer.
 export type ViewerProps = {

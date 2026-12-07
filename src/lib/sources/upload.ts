@@ -1,15 +1,15 @@
-import type { Chapter } from '$lib/utils/types';
-import type { ZipEntry } from '$lib/zip';
-import type { MangaMeta } from '$lib/api/meta';
+import type { Chapter } from '#lib/utils/types.ts';
+import type { ZipEntry } from '#lib/zip/index.ts';
+import type { MangaMeta } from '#lib/api/meta.ts';
 import {
   chapterEntriesWorker,
   extractEntryWorker,
   sortChaptersWorker,
   mangaMetaWorker
-} from '$lib/zip/worker-client';
+} from '#lib/zip/worker-client.ts';
 import type { LazyPageProvider } from './types';
-import type { Reader } from '$lib/context/types';
-import { checkChapterCount, COVER, ZIP_EXT } from '$lib/utils/constants';
+import type { Reader } from '#lib/context/types.ts';
+import { checkChapterCount, COVER, ZIP_EXT } from '#lib/utils/constants.ts';
 
 /// A manga folder opened in the browser: its chapter archives and cover, the
 /// same layout the library uses. A single chapter archive is a folder of one.

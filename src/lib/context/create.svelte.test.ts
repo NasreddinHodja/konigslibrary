@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { flushSync } from 'svelte';
 import { createReader } from './create.svelte';
-import { FakeProvider } from '$lib/testing/reader';
-import type { MangaMeta } from '$lib/api/meta';
+import { FakeProvider } from '#lib/testing/reader.ts';
+import type { MangaMeta } from '#lib/api/meta.ts';
 import type { Reader } from './types';
 
 const chapters = [

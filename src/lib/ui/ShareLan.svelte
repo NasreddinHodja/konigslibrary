@@ -1,10 +1,10 @@
 <script lang="ts">
   import Icon from './Icon.svelte';
   import { onMount } from 'svelte';
-  import Button from '$lib/ui/Button.svelte';
-  import ConfirmDialog from '$lib/ui/ConfirmDialog.svelte';
-  import { errorMessage } from '$lib/utils/errors';
-  import { getMangaDir } from '$lib/sources/native-library';
+  import Button from '#lib/ui/Button.svelte';
+  import ConfirmDialog from '#lib/ui/ConfirmDialog.svelte';
+  import { errorMessage } from '#lib/utils/errors.ts';
+  import { getMangaDir } from '#lib/sources/native-library.ts';
   import {
     startLanServer,
     stopLanServer,
@@ -12,8 +12,8 @@
     setupLanServer,
     resetLanAccount,
     type LanServerStatus
-  } from '$lib/sources/lan-server';
-  import { shareLink } from '$lib/sources/server-connect';
+  } from '#lib/sources/lan-server.ts';
+  import { shareLink } from '#lib/sources/server-connect.ts';
 
   let status = $state<'idle' | 'starting' | 'running' | 'stopping' | 'error'>('idle');
   let url = $state<string | null>(null);

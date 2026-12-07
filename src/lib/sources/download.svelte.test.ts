@@ -1,20 +1,20 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import type { InvokeArgs } from '@tauri-apps/api/core';
-import { mockApp } from '$lib/testing/tauri';
-import { fakeServer, json } from '$lib/testing/server';
-import type { ServerChapter } from '$lib/utils/types';
+import { mockApp } from '#lib/testing/tauri.ts';
+import { fakeServer, json } from '#lib/testing/server.ts';
+import type { ServerChapter } from '#lib/utils/types.ts';
 
 // Downloads live in module state (progress, toasts, running jobs), so each
 // test loads the modules afresh, one at a time.
 let dl: typeof import('./download.svelte');
-let toasts: typeof import('$lib/ui/toast.svelte');
-let events: import('$lib/events').EventBus;
+let toasts: typeof import('#lib/ui/toast.svelte.ts');
+let events: import('#lib/events/index.ts').EventBus;
 
 beforeEach(async () => {
   vi.resetModules();
   dl = await import('./download.svelte');
-  toasts = await import('$lib/ui/toast.svelte');
-  events = (await import('$lib/events')).createEventBus();
+  toasts = await import('#lib/ui/toast.svelte.ts');
+  events = (await import('#lib/events/index.ts')).createEventBus();
 });
 
 const chapter = (slug: string): ServerChapter => ({ name: slug, slug, pageCount: 1, pages: [] });

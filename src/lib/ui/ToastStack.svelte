@@ -8,16 +8,21 @@
     areDownloadsFolded,
     showError,
     type Toast
-  } from '$lib/ui/toast.svelte';
+  } from '#lib/ui/toast.svelte.ts';
   import {
     downloadProgress,
     activeDownloads,
     cancelAllDownloads
-  } from '$lib/sources/download.svelte';
-  import { ANIM_DURATION, ANIM_EXIT_DURATION, ANIM_EASE, ANIM_EASE_IN } from '$lib/utils/constants';
-  import { getReaderContext } from '$lib/context';
-  import { openDownloaded } from '$lib/sources/open-downloaded';
-  import { describeOpenFileError } from '$lib/utils/errors';
+  } from '#lib/sources/download.svelte.ts';
+  import {
+    ANIM_DURATION,
+    ANIM_EXIT_DURATION,
+    ANIM_EASE,
+    ANIM_EASE_IN
+  } from '#lib/utils/constants.ts';
+  import { getReaderContext } from '#lib/context/index.ts';
+  import { openDownloaded } from '#lib/sources/open-downloaded.ts';
+  import { describeOpenFileError } from '#lib/utils/errors.ts';
 
   const reader = getReaderContext();
 

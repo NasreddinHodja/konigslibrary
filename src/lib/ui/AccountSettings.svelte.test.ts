@@ -2,9 +2,9 @@ import { afterEach, describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import AccountSettings from './AccountSettings.svelte';
-import { fakeServer, json } from '$lib/testing/server';
-import { getToasts } from '$lib/ui/toast.svelte';
-import type { Session, WaitingLogin } from '$lib/api/auth.svelte';
+import { fakeServer, json } from '#lib/testing/server.ts';
+import { getToasts } from '#lib/ui/toast.svelte.ts';
+import type { Session, WaitingLogin } from '#lib/api/auth.svelte.ts';
 
 const nav = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto: nav.goto }));

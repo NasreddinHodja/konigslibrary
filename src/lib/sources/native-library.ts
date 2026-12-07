@@ -1,6 +1,6 @@
 import { invoke, Channel } from '@tauri-apps/api/core';
-import type { Page } from '$lib/utils/types';
-import { isAndroid } from '$lib/utils/platform';
+import type { Page } from '#lib/utils/types.ts';
+import { isAndroid } from '#lib/utils/platform.ts';
 
 const LS_MANGA_DIR = 'kl:nativeMangaDir';
 

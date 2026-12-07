@@ -1,10 +1,10 @@
-import type { Chapter } from '$lib/utils/types';
-import type { SourceProvider } from '$lib/sources';
-import type { MangaMeta } from '$lib/api/meta';
-import type { CommandRegistry } from '$lib/commands';
-import type { EventBus } from '$lib/events';
-import type { ViewerRegistry } from '$lib/viewers';
-import type { PluginRunner } from '$lib/plugins';
+import type { Chapter } from '#lib/utils/types.ts';
+import type { SourceProvider } from '#lib/sources/index.ts';
+import type { MangaMeta } from '#lib/api/meta.ts';
+import type { CommandRegistry } from '#lib/commands/index.ts';
+import type { EventBus } from '#lib/events/index.ts';
+import type { ViewerRegistry } from '#lib/viewers/index.ts';
+import type { PluginRunner } from '#lib/plugins/index.ts';
 
 export type MangaState = {
   selectedChapter: string | null;

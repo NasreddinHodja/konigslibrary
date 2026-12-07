@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { fakeServer } from '$lib/testing/server';
-import type { BulkPageProvider, LazyPageProvider } from '$lib/sources';
+import { fakeServer } from '#lib/testing/server.ts';
+import type { BulkPageProvider, LazyPageProvider } from '#lib/sources/index.ts';
 
 // The thumbnails module keeps its cache and queue in module state, so each
 // test loads it afresh.

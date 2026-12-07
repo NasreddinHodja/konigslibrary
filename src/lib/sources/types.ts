@@ -1,5 +1,5 @@
-import type { Chapter } from '$lib/utils/types';
-import type { MangaMeta } from '$lib/api/meta';
+import type { Chapter } from '#lib/utils/types.ts';
+import type { MangaMeta } from '#lib/api/meta.ts';
 
 export type PageResult = { urls: string[]; revoke: boolean };
 

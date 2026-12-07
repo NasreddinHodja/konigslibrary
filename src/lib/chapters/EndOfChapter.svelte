@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { getReaderContext } from '$lib/context';
-  import { chapterLabel } from '$lib/utils/chapters';
-  import Button from '$lib/ui/Button.svelte';
+  import { getReaderContext } from '#lib/context/index.ts';
+  import { chapterLabel } from '#lib/utils/chapters.ts';
+  import Button from '#lib/ui/Button.svelte';
 
   // Fills a page-turn panel by default; the scroll viewer gives it a fixed box.
   let { class: className = 'min-h-full py-24' }: { class?: string } = $props();

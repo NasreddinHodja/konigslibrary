@@ -1,9 +1,9 @@
 <script lang="ts">
   import Icon from './Icon.svelte';
-  import { getReaderContext } from '$lib/context';
-  import VirtualGrid from '$lib/ui/virtual/VirtualGrid.svelte';
-  import CoverThumbnail from '$lib/ui/CoverThumbnail.svelte';
-  import { focusTrap } from '$lib/ui/focus-trap';
+  import { getReaderContext } from '#lib/context/index.ts';
+  import VirtualGrid from '#lib/ui/virtual/VirtualGrid.svelte';
+  import CoverThumbnail from '#lib/ui/CoverThumbnail.svelte';
+  import { focusTrap } from '#lib/ui/focus-trap.ts';
 
   // Mounted only while open, so it starts with an empty search each time.
   let { pageUrls, onclose }: { pageUrls: string[]; onclose: () => void } = $props();

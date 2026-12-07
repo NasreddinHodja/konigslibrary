@@ -2,12 +2,12 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import Settings from './+page.svelte';
-import { fakeServer, json } from '$lib/testing/server';
+import { fakeServer, json } from '#lib/testing/server.ts';
 
 // The local build (LOCAL_BUILD), served by konigslibrary-server, which keeps
 // the manga directory: a build flag, so set here for the whole file.
-vi.mock('$lib/utils/constants', async (original) => ({
-  ...(await original<typeof import('$lib/utils/constants')>()),
+vi.mock('#lib/utils/constants.ts', async (original) => ({
+  ...(await original<typeof import('#lib/utils/constants.ts')>()),
   isLocalServer: true
 }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));

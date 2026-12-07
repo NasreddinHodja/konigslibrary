@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fakeServer, json } from '$lib/testing/server';
+import { fakeServer, json } from '#lib/testing/server.ts';
 import { isLazyProvider } from './types';
 import { openServerManga } from './library';
 

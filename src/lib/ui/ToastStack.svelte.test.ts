@@ -2,10 +2,10 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import ToastStack from './ToastStack.svelte';
-import WithReader from '$lib/testing/WithReader.svelte';
-import { mockApp } from '$lib/testing/tauri';
+import WithReader from '#lib/testing/WithReader.svelte';
+import { mockApp } from '#lib/testing/tauri.ts';
 import { addToast, removeToast } from './toast.svelte';
-import type { Reader } from '$lib/context';
+import type { Reader } from '#lib/context/index.ts';
 
 function renderStack() {
   let reader!: Reader;

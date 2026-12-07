@@ -2,9 +2,9 @@
   import Icon from './Icon.svelte';
   import { untrack, type Snippet } from 'svelte';
   import EmblaCarousel, { type EmblaCarouselType } from 'embla-carousel';
-  import { inSystemGesture } from '$lib/utils/system-gestures';
+  import { inSystemGesture } from '#lib/utils/system-gestures.ts';
   import { fade } from 'svelte/transition';
-  import { ANIM_DURATION } from '$lib/utils/constants';
+  import { ANIM_DURATION } from '#lib/utils/constants.ts';
 
   // A searchable list: optional tabs and a label/search bar, then the list.
   //

@@ -1,20 +1,20 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import './layout.css';
-  import favicon from '$lib/assets/favicon.svg';
-  import { readerActive } from '$lib/ui/reader-active.svelte';
-  import { initTheme } from '$lib/theme';
-  import { createReader, setReaderContext } from '$lib/context';
-  import { isAndroid, isNative } from '$lib/utils/platform';
+  import favicon from '#lib/assets/favicon.svg';
+  import { readerActive } from '#lib/ui/reader-active.svelte.ts';
+  import { initTheme } from '#lib/theme/index.ts';
+  import { createReader, setReaderContext } from '#lib/context/index.ts';
+  import { isAndroid, isNative } from '#lib/utils/platform.ts';
   import { afterNavigate, goto, onNavigate, replaceState } from '$app/navigation';
   import { page } from '$app/state';
-  import CrashReport from '$lib/ui/CrashReport.svelte';
-  import { logWebviewErrors } from '$lib/utils/diagnostics';
-  import { sessionLost } from '$lib/api/auth.svelte';
-  import { nativeBridge } from '$lib/utils/bridge';
-  import { openDownloaded } from '$lib/sources/open-downloaded';
-  import { showError } from '$lib/ui/toast.svelte';
-  import { describeOpenFileError } from '$lib/utils/errors';
+  import CrashReport from '#lib/ui/CrashReport.svelte';
+  import { logWebviewErrors } from '#lib/utils/diagnostics.ts';
+  import { sessionLost } from '#lib/api/auth.svelte.ts';
+  import { nativeBridge } from '#lib/utils/bridge.ts';
+  import { openDownloaded } from '#lib/sources/open-downloaded.ts';
+  import { showError } from '#lib/ui/toast.svelte.ts';
+  import { describeOpenFileError } from '#lib/utils/errors.ts';
 
   let { children } = $props();
 

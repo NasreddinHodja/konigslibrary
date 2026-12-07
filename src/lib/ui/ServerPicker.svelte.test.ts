@@ -2,8 +2,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/svelte';
 import userEvent from '@testing-library/user-event';
 import ServerPicker from './ServerPicker.svelte';
-import { fakeServer, json } from '$lib/testing/server';
-import { getToasts } from '$lib/ui/toast.svelte';
+import { fakeServer, json } from '#lib/testing/server.ts';
+import { getToasts } from '#lib/ui/toast.svelte.ts';
 
 const nav = vi.hoisted(() => ({ goto: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto: nav.goto }));

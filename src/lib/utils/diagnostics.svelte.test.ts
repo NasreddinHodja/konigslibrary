@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { crashIssueUrl, logWebviewErrors } from './diagnostics';
-import { mockApp } from '$lib/testing/tauri';
+import { mockApp } from '#lib/testing/tauri.ts';
 
 const body = (url: string) => new URL(url).searchParams.get('body')!;
 

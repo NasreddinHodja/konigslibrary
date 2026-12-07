@@ -2,9 +2,9 @@ import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
 import Layout from './+layout.svelte';
-import { fakeServer, json } from '$lib/testing/server';
-import { mockApp } from '$lib/testing/tauri';
-import { apiFetch, login } from '$lib/api/auth.svelte';
+import { fakeServer, json } from '#lib/testing/server.ts';
+import { mockApp } from '#lib/testing/tauri.ts';
+import { apiFetch, login } from '#lib/api/auth.svelte.ts';
 
 // SvelteKit's router isn't running: navigation is recorded.
 const nav = vi.hoisted(() => ({ goto: vi.fn(), replaceState: vi.fn() }));

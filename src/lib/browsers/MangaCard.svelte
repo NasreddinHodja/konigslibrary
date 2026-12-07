@@ -1,11 +1,11 @@
 <script lang="ts">
-  import type { IconName } from '$lib/ui/icons';
-  import Icon from '$lib/ui/Icon.svelte';
+  import type { IconName } from '#lib/ui/icons.ts';
+  import Icon from '#lib/ui/Icon.svelte';
   import { untrack } from 'svelte';
   import { knownMeta, queueMeta } from './cover-queue';
-  import type { CardMeta } from '$lib/api/meta';
-  import CoverThumbnail from '$lib/ui/CoverThumbnail.svelte';
-  import { hapticLongPress } from '$lib/utils/haptics';
+  import type { CardMeta } from '#lib/api/meta.ts';
+  import CoverThumbnail from '#lib/ui/CoverThumbnail.svelte';
+  import { hapticLongPress } from '#lib/utils/haptics.ts';
 
   let {
     name,

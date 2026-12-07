@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Icon from '$lib/ui/Icon.svelte';
-  import AppShell from '$lib/ui/AppShell.svelte';
-  import Button from '$lib/ui/Button.svelte';
-  import BackLink from '$lib/ui/BackLink.svelte';
+  import Icon from '#lib/ui/Icon.svelte';
+  import AppShell from '#lib/ui/AppShell.svelte';
+  import Button from '#lib/ui/Button.svelte';
+  import BackLink from '#lib/ui/BackLink.svelte';
   import {
     type Action,
     type KeyBinding,
@@ -11,24 +11,24 @@
     resetBindings,
     formatKey,
     DEFAULT_BINDINGS
-  } from '$lib/keyboard/keybindings.svelte';
+  } from '#lib/keyboard/keybindings.svelte.ts';
   import { onMount } from 'svelte';
-  import { isLocalServer, getServerUrl, reducedMotion } from '$lib/utils/constants';
-  import { fetchServerSettings, saveServerSettings } from '$lib/api/server';
-  import { isAndroid, isNative } from '$lib/utils/platform';
-  import { showError, showSuccess } from '$lib/ui/toast.svelte';
-  import { errorMessage } from '$lib/utils/errors';
-  import { getMangaDir, setMangaDir, expandHome } from '$lib/sources/native-library';
-  import ShareLan from '$lib/ui/ShareLan.svelte';
-  import AccountSettings from '$lib/ui/AccountSettings.svelte';
-  import ServerPicker from '$lib/ui/ServerPicker.svelte';
-  import Skeleton from '$lib/ui/Skeleton.svelte';
-  import DirectoryBrowser from '$lib/ui/DirectoryBrowser.svelte';
-  import { PRESETS, getTheme, mix, setTheme } from '$lib/theme';
-  import type { Theme } from '$lib/theme';
-  import { backOrHome, nativeBackOrHome } from '$lib/ui/back';
-  import { readLogs } from '$lib/utils/diagnostics';
-  import { copyText } from '$lib/utils/bridge';
+  import { isLocalServer, getServerUrl, reducedMotion } from '#lib/utils/constants.ts';
+  import { fetchServerSettings, saveServerSettings } from '#lib/api/klserver.ts';
+  import { isAndroid, isNative } from '#lib/utils/platform.ts';
+  import { showError, showSuccess } from '#lib/ui/toast.svelte.ts';
+  import { errorMessage } from '#lib/utils/errors.ts';
+  import { getMangaDir, setMangaDir, expandHome } from '#lib/sources/native-library.ts';
+  import ShareLan from '#lib/ui/ShareLan.svelte';
+  import AccountSettings from '#lib/ui/AccountSettings.svelte';
+  import ServerPicker from '#lib/ui/ServerPicker.svelte';
+  import Skeleton from '#lib/ui/Skeleton.svelte';
+  import DirectoryBrowser from '#lib/ui/DirectoryBrowser.svelte';
+  import { PRESETS, getTheme, mix, setTheme } from '#lib/theme/index.ts';
+  import type { Theme } from '#lib/theme/index.ts';
+  import { backOrHome, nativeBackOrHome } from '#lib/ui/back.ts';
+  import { readLogs } from '#lib/utils/diagnostics.ts';
+  import { copyText } from '#lib/utils/bridge.ts';
 
   const FIELD = 'h-8 w-full border border-ink bg-bg px-2 placeholder:text-dim pointer-coarse:h-10';
 

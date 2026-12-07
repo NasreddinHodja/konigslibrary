@@ -4,7 +4,7 @@ import {
   getServerUrl,
   setServerToken,
   usesBearer
-} from '$lib/utils/constants';
+} from '#lib/utils/constants.ts';
 
 const LS_DEVICE_TOKENS = 'kl:deviceTokens';
 

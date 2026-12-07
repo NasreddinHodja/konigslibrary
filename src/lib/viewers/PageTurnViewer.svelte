@@ -1,12 +1,12 @@
 <script lang="ts">
-  import Icon from '$lib/ui/Icon.svelte';
-  import { inSystemGesture } from '$lib/utils/system-gestures';
-  import { getReaderContext } from '$lib/context';
+  import Icon from '#lib/ui/Icon.svelte';
+  import { inSystemGesture } from '#lib/utils/system-gestures.ts';
+  import { getReaderContext } from '#lib/context/index.ts';
   import type { ViewerProps } from './types';
-  import { usePreloader } from '$lib/chapter-loader';
-  import { PAGE_TURN_ZOOM } from '$lib/utils/constants';
-  import Loader from '$lib/ui/Loader.svelte';
-  import EndOfChapter from '$lib/chapters/EndOfChapter.svelte';
+  import { usePreloader } from '#lib/chapter-loader/index.ts';
+  import { PAGE_TURN_ZOOM } from '#lib/utils/constants.ts';
+  import Loader from '#lib/ui/Loader.svelte';
+  import EndOfChapter from '#lib/chapters/EndOfChapter.svelte';
 
   let { chapter, commands = $bindable(), ontap }: ViewerProps = $props();
 

@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { fadeOut } from '$lib/ui/transitions';
+  import { fadeOut } from '#lib/ui/transitions.ts';
   import type { Snippet } from 'svelte';
   import { fly } from 'svelte/transition';
-  import { ANIM_DURATION, ANIM_EASE } from '$lib/utils/constants';
+  import { ANIM_DURATION, ANIM_EASE } from '#lib/utils/constants.ts';
   import Backdrop from './Backdrop.svelte';
   import { focusTrap } from './focus-trap';
 
