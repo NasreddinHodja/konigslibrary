@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onDestroy, onMount } from 'svelte';
   import './layout.css';
-  import favicon from '#lib/assets/favicon.svg';
+  import favicon from '#lib/assets/favicon.png';
   import { readerActive } from '#lib/ui/reader-active.svelte.ts';
   import { initTheme } from '#lib/theme/index.ts';
   import { createReader, setReaderContext } from '#lib/context/index.ts';
