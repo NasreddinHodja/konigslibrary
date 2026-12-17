@@ -41,6 +41,10 @@ A lost password is reset with `konigslibrary-server reset-admin` on the host,
 which removes the admin, every session and every known device. Being able to
 run it is the proof of ownership.
 
+With `KL_DEMO=1` there are no accounts at all: anyone can read the library, and
+the login, account and settings routes don't exist. It refuses to start unless
+`MANGA_DIR` names the library to make public.
+
 ## Sessions
 
 - Tokens are 256 bits from the OS's random generator and stored only as their

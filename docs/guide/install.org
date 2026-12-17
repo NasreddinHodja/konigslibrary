@@ -147,6 +147,21 @@ HOST=127.0.0.1 PORT=5511 KL_TRUSTED_PROXIES=127.0.0.1 crates/target/release/koni
 
 Without =KL_TRUSTED_PROXIES=, every client looks like the proxy: one person's failed logins, even with a wrong username, lock out every device that hasn't logged in before, and neither the =Secure= cookie flag nor HSTS is sent. =Host $host= matters only for browsers too old to send =Sec-Fetch-Site=, whose logins are otherwise refused as cross-site. See [[file:../api/http.org::*Behind a reverse proxy][HTTP server]] for exactly what's believed.
 
+** A public demo
+
+=KL_DEMO=1= opens the library to anyone who can reach the server, read-only and with no login. There are no accounts and no settings, so there's nothing for a visitor to change; each one's reading progress stays in their browser. The apps connect to it without logging in. It needs =MANGA_DIR=, and doesn't start without it.
+
+Everything in that folder can be downloaded, so give a demo its own server and folder, with only manga you may redistribute. The server doesn't limit how much a visitor downloads: do that in the reverse proxy.
+
+With the Linux service, set it in a drop-in, which updates leave alone (they replace =konigslibrary.service= itself): =sudo systemctl edit konigslibrary=, then restart it.
+
+#+begin_src conf
+[Service]
+Environment=KL_DEMO=1
+MemoryMax=256M
+CPUQuota=50%
+#+end_src
+
 ** Upgrading from the access key
 
 Servers no longer use an access key. Devices that connected with one get the login screen: log in with the admin account (on a self-hosted server, create it first with the setup token). =konigslibrary.key= and =KL_KEY= are ignored; the file can be deleted. The desktop app deletes its old =lan-key= itself.
@@ -164,6 +179,7 @@ Servers no longer use an access key. Devices that connected with one get the log
 | =KL_TLS_CERT=        | unset                                             | Certificate chain, PEM; see [[*HTTPS][HTTPS]]                                                          |
 | =KL_TLS_KEY=         | unset                                             | Private key, PEM; needs =KL_TLS_CERT=                                                      |
 | =KL_TRUSTED_PROXIES= | unset                                             | Proxy addresses and CIDR ranges, comma-separated; see [[*Behind a reverse proxy][Behind a reverse proxy]]               |
+| =KL_DEMO=            | unset                                             | =1= makes the library public, with no accounts; needs =MANGA_DIR=; see [[*A public demo][A public demo]] |
 | =KL_STATIC_DIR=      | =client/= next to the binary, else =build-local/= | Built frontend to serve                                                                    |
 | =NO_BROWSER=         | unset                                             | Set to anything to skip opening a browser on start                                         |
 

@@ -232,4 +232,15 @@ describe('account settings', () => {
     await vi.advanceTimersByTimeAsync(5000);
     expect(await waitingList()).toHaveTextContent('Tablet');
   });
+
+  describe('on a demo server', () => {
+    it('says so, with no account to manage', async () => {
+      server([], (url) =>
+        url.pathname === '/api/auth/setup' ? json({ needed: false, demo: true }) : undefined
+      );
+      render(AccountSettings);
+      expect(await screen.findByText(/This is a demo server/)).toBeInTheDocument();
+      expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    });
+  });
 });

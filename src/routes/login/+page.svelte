@@ -5,7 +5,7 @@
   import { goto } from '$app/navigation';
   import { errorMessage } from '#lib/utils/errors.ts';
   import { getServerUrl, isLocalServer } from '#lib/utils/constants.ts';
-  import { checkApproval, login, setup, setupNeeded, type Approval } from '#lib/api/auth.svelte.ts';
+  import { checkApproval, fetchSetup, login, setup, type Approval } from '#lib/api/auth.svelte.ts';
 
   // The server's own page talks to its own origin; the apps, to the server
   // set in Settings.
@@ -29,7 +29,9 @@
     mode = 'checking';
     error = null;
     try {
-      mode = (await setupNeeded()) ? 'setup' : 'login';
+      const { needed, demo } = await fetchSetup();
+      if (demo) return goto('/', { replace: true });
+      mode = needed ? 'setup' : 'login';
     } catch (e) {
       mode = 'unreachable';
       error = errorMessage(e, 'Could not reach the server');

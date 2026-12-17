@@ -101,6 +101,18 @@ impl Config {
     self.env_manga_dir.is_some()
   }
 
+  /// Whether `value`, `KL_DEMO`'s, makes this a demo. Anything unclear is an
+  /// error, and so is a demo without `MANGA_DIR`: it makes a library public,
+  /// so which one has to be said outright.
+  pub fn demo(&self, value: Option<&str>) -> Result<bool, String> {
+    match value {
+      None | Some("" | "0") => Ok(false),
+      Some("1") if self.manga_dir_is_from_env() => Ok(true),
+      Some("1") => Err("KL_DEMO needs MANGA_DIR set to the library to make public".to_string()),
+      Some(other) => Err(format!("KL_DEMO is 1 or 0, not {other}")),
+    }
+  }
+
   /// `None` when no manga directory has been configured at all.
   pub fn manga_dir(&self) -> Option<PathBuf> {
     let raw = match &self.env_manga_dir {
@@ -228,5 +240,24 @@ mod tests {
     assert_eq!(cfg.manga_dir().as_deref(), Some(Path::new("/first")));
     cfg.save_manga_dir("/second").unwrap();
     assert_eq!(cfg.manga_dir().as_deref(), Some(Path::new("/second")));
+  }
+
+  #[test]
+  fn a_demo_only_when_asked_for() {
+    let dir = tmp();
+    let cfg = Config::for_test(dir.path(), "/home/tester", Some("/demo"));
+    assert_eq!(cfg.demo(Some("1")), Ok(true));
+    for value in [None, Some(""), Some("0")] {
+      assert_eq!(cfg.demo(value), Ok(false), "{value:?}");
+    }
+    assert!(cfg.demo(Some("yes")).is_err());
+  }
+
+  #[test]
+  fn a_demo_needs_the_directory_from_the_environment() {
+    let dir = tmp();
+    let cfg = Config::for_test(dir.path(), "/home/tester", None);
+    cfg.save_manga_dir("/mine").unwrap();
+    assert!(cfg.demo(Some("1")).is_err());
   }
 }

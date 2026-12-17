@@ -40,10 +40,13 @@ export function isProbeable(url: string): boolean {
   return URL.canParse(url);
 }
 
-/// Checks that `url` is a konigslibrary server, and whether it still needs
-/// setting up. Asks a route that needs no session, so it can be checked before
+/// Checks that `url` is a konigslibrary server, whether it still needs
+/// setting up, and whether it's a demo, which has no login. Asks a route that needs no session, so it can be checked before
 /// logging in.
-export async function probeServer(url: string, signal?: AbortSignal): Promise<{ setup: boolean }> {
+export async function probeServer(
+  url: string,
+  signal?: AbortSignal
+): Promise<{ setup: boolean; demo: boolean }> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 5000);
   const onAbort = () => ctrl.abort();
@@ -55,7 +58,7 @@ export async function probeServer(url: string, signal?: AbortSignal): Promise<{ 
     // A server from before accounts answers with its page instead.
     if (typeof body?.needed !== 'boolean')
       throw new Error('Not a konigslibrary server, or an outdated one');
-    return { setup: body.needed };
+    return { setup: body.needed, demo: body.demo === true };
   } catch (e) {
     if (ctrl.signal.aborted && !signal?.aborted) throw new Error('Timed out');
     throw e;
@@ -70,7 +73,7 @@ export async function probeServer(url: string, signal?: AbortSignal): Promise<{ 
 export async function validateAndConnect(input: string): Promise<{ loginNeeded: boolean }> {
   const url = parseServerUrl(input);
   if (!url) throw new Error('URL is empty');
-  await probeServer(url);
+  const { demo } = await probeServer(url);
   setServer(url);
-  return { loginNeeded: !getServerToken() };
+  return { loginNeeded: !demo && !getServerToken() };
 }

@@ -11,7 +11,7 @@ use axum::{
   http::{header, HeaderValue, Method, StatusCode},
   middleware,
   response::{IntoResponse, Response},
-  routing::{delete, get, post},
+  routing::{any, delete, get, post},
   Json, Router,
 };
 use serde_json::json;
@@ -30,6 +30,9 @@ pub struct AppState {
   pub db: Arc<Db>,
   pub static_dir: PathBuf,
   pub auth: Auth,
+  /// `KL_DEMO`: the library is open to anyone, and there are no accounts or
+  /// settings.
+  pub demo: bool,
 }
 
 pub type SharedState = Arc<AppState>;
@@ -56,40 +59,53 @@ pub fn router(state: SharedState) -> Router {
   let security_headers =
     middleware::from_fn_with_state(Arc::clone(&state), crate::headers::security_headers);
 
-  // Read cross-origin; see `cors`. `/api/ping` and the routes that start a
-  // session are added after the session check, so "unreachable" and "logged
-  // out" stay distinguishable.
-  let api = Router::new()
+  let library = Router::new()
     .route("/api/library", get(get_library))
     .route("/api/library/{manga}/chapters", get(get_chapters))
     .route("/api/library/{manga}/meta", get(get_meta))
-    .route("/api/library/{manga}/{*path}", get(get_image))
-    .route("/api/auth/logout", post(auth::post_logout))
-    .route("/api/auth/me", get(auth::get_me))
-    .route("/api/auth/password", post(auth::post_password))
-    .route("/api/auth/sessions", get(auth::get_sessions))
-    .route("/api/auth/sessions/{id}", delete(auth::delete_session))
-    .route("/api/auth/approvals", get(auth::get_approvals))
-    .route("/api/auth/approvals/{id}", post(auth::post_approval))
-    .route_layer(require_session.clone())
-    .route("/api/ping", get(get_ping))
-    .route(
-      "/api/auth/setup",
-      get(auth::get_setup).post(auth::post_setup),
-    )
-    .route("/api/auth/login", post(auth::post_login))
-    .route("/api/auth/login/wait", post(auth::post_login_wait))
-    .layer(cors());
-  // Settings are only for the SPA this server serves, which calls them
-  // same-origin, so they get no CORS headers: another site's page can't read
-  // them or send them JSON.
-  let settings = Router::new()
-    .route("/api/settings", get(get_settings).post(post_settings))
-    .route("/api/settings/browse", get(get_browse))
-    .route_layer(require_session);
+    .route("/api/library/{manga}/{*path}", get(get_image));
+
+  let api = if state.demo {
+    // Only what every visitor may use, rather than everything else refused:
+    // a route added below stays out of the demo. The rest of `/api` is a 404,
+    // not the SPA's page.
+    library
+      .route("/api/ping", get(get_ping))
+      .route("/api/auth/setup", get(auth::get_setup))
+      .route("/api/{*path}", any(no_such_route))
+      .layer(cors())
+  } else {
+    // Read cross-origin; see `cors`. `/api/ping` and the routes that start a
+    // session are added after the session check, so "unreachable" and "logged
+    // out" stay distinguishable.
+    let api = library
+      .route("/api/auth/logout", post(auth::post_logout))
+      .route("/api/auth/me", get(auth::get_me))
+      .route("/api/auth/password", post(auth::post_password))
+      .route("/api/auth/sessions", get(auth::get_sessions))
+      .route("/api/auth/sessions/{id}", delete(auth::delete_session))
+      .route("/api/auth/approvals", get(auth::get_approvals))
+      .route("/api/auth/approvals/{id}", post(auth::post_approval))
+      .route_layer(require_session.clone())
+      .route("/api/ping", get(get_ping))
+      .route(
+        "/api/auth/setup",
+        get(auth::get_setup).post(auth::post_setup),
+      )
+      .route("/api/auth/login", post(auth::post_login))
+      .route("/api/auth/login/wait", post(auth::post_login_wait))
+      .layer(cors());
+    // Settings are only for the SPA this server serves, which calls them
+    // same-origin, so they get no CORS headers: another site's page can't read
+    // them or send them JSON.
+    let settings = Router::new()
+      .route("/api/settings", get(get_settings).post(post_settings))
+      .route("/api/settings/browse", get(get_browse))
+      .route_layer(require_session);
+    api.merge(settings)
+  };
 
   api
-    .merge(settings)
     .fallback_service(static_files)
     .layer(security_headers)
     .with_state(state)
@@ -131,6 +147,10 @@ async fn blocking(work: impl FnOnce() -> Response + Send + 'static) -> Response 
 /// cheaper than `/api/library`, which can re-sync the library database.
 async fn get_ping() -> StatusCode {
   StatusCode::NO_CONTENT
+}
+
+async fn no_such_route() -> Response {
+  error(StatusCode::NOT_FOUND, "Not found")
 }
 
 /// Manga per page when the client does not ask for a size, and the most it
@@ -374,6 +394,7 @@ mod tests {
       db: Db::open(&tmp.join(format!("{db}.db"))).unwrap(),
       static_dir,
       auth: Auth::new(store, TrustedProxies::parse(proxies).unwrap(), false),
+      demo: false,
     })
   }
 
@@ -432,6 +453,7 @@ mod tests {
       db: Db::open(&h.tmp.path().join("fresh.db")).unwrap(),
       static_dir: h.state.static_dir.clone(),
       auth: Auth::new(store, TrustedProxies::default(), false),
+      demo: false,
     });
     Harness { state, ..h }
   }
@@ -1693,6 +1715,7 @@ mod tests {
       db: Db::open(&h.tmp.path().join("tls.db")).unwrap(),
       static_dir: h.state.static_dir.clone(),
       auth: Auth::new(store, TrustedProxies::default(), true),
+      demo: false,
     });
     Harness { state, ..h }
   }
@@ -2005,5 +2028,123 @@ mod tests {
     let body = format!(r#"{{"mangaDir":"{}"}}"#, target.to_string_lossy());
     let (status, _, _) = send(&h, authed(&h, post_from("/api/settings", LAN, &body))).await;
     assert_eq!(status, StatusCode::OK);
+  }
+
+  // --- demo mode ---
+
+  /// A demo with one manga, on a server that also has an admin, whose live
+  /// session is the harness's token.
+  fn harness_demo() -> Harness {
+    let h = harness();
+    touch(&h.root, "Akira/cover.jpg", b"COVER");
+    write_zip(
+      &h.root.join("Akira"),
+      "ch01.cbz",
+      &[("page01.png", b"PAGE")],
+    );
+    let state = Arc::new(AppState {
+      config: h.state.config.clone(),
+      cache: ZipCache::new(),
+      db: Db::open(&h.tmp.path().join("demo.db")).unwrap(),
+      static_dir: h.state.static_dir.clone(),
+      auth: Auth::new(
+        Store::open(&h.tmp.path().join("library-auth.db")).unwrap(),
+        TrustedProxies::default(),
+        false,
+      ),
+      demo: true,
+    });
+    Harness { state, ..h }
+  }
+
+  #[tokio::test]
+  async fn a_demo_is_read_without_a_session() {
+    let h = harness_demo();
+    let (status, body, _) = send(&h, get_from("/api/library", LAN)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(json(&body)["entries"][0]["name"], "Akira");
+    let (status, body, _) = send(&h, get_from("/api/library/Akira/chapters", LAN)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(json(&body)[0]["name"], "ch01");
+    let (status, _, _) = send(&h, get_from("/api/library/Akira/meta", LAN)).await;
+    assert_eq!(status, StatusCode::OK);
+    let uri = "/api/library/Akira/ch01.cbz/page01.png";
+    let (status, body, _) = send(&h, get_from(uri, LAN)).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(body, b"PAGE");
+    let (status, _, _) = send(&h, get_from("/api/ping", LAN)).await;
+    assert_eq!(status, StatusCode::NO_CONTENT);
+    let (_, body, _) = send(&h, get_from("/settings", LAN)).await;
+    assert!(String::from_utf8_lossy(&body).contains("<title>SPA</title>"));
+  }
+
+  #[tokio::test]
+  async fn a_demo_has_no_accounts_or_settings_even_with_a_session() {
+    let h = harness_demo();
+    for uri in [
+      "/api/auth/me",
+      "/api/auth/sessions",
+      "/api/auth/approvals",
+      "/api/settings",
+      "/api/settings/browse?path=/",
+    ] {
+      let (status, body, _) = send(&h, authed(&h, get_from(uri, LAN))).await;
+      assert_eq!(status, StatusCode::NOT_FOUND, "GET {uri}");
+      assert_eq!(json(&body)["error"], "Not found", "GET {uri}");
+    }
+    for uri in [
+      "/api/auth/login",
+      "/api/auth/login/wait",
+      "/api/auth/logout",
+      "/api/auth/password",
+      "/api/auth/approvals/x",
+      "/api/settings",
+    ] {
+      let (status, _, _) = send(&h, authed(&h, post_from(uri, LAN, "{}"))).await;
+      assert_eq!(status, StatusCode::NOT_FOUND, "POST {uri}");
+    }
+    let (status, _, _) = send(&h, authed(&h, post_from("/api/auth/setup", LAN, "{}"))).await;
+    assert_eq!(status, StatusCode::METHOD_NOT_ALLOWED);
+    let (status, _, _) = send(&h, authed(&h, delete_from("/api/auth/sessions/x", LAN))).await;
+    assert_eq!(status, StatusCode::NOT_FOUND);
+  }
+
+  #[tokio::test]
+  async fn only_a_demo_says_it_is_one() {
+    let (_, body, _) = send(&harness(), get_from("/api/auth/setup", LAN)).await;
+    assert_eq!(json(&body)["demo"], false);
+    let (_, body, _) = send(&harness_demo(), get_from("/api/auth/setup", LAN)).await;
+    assert_eq!(json(&body)["demo"], true);
+  }
+
+  #[tokio::test]
+  async fn a_demo_never_needs_setting_up() {
+    let h = harness_fresh();
+    let state = Arc::into_inner(h.state).unwrap();
+    let h = Harness {
+      state: Arc::new(AppState {
+        demo: true,
+        ..state
+      }),
+      tmp: h.tmp,
+      root: h.root,
+      token: h.token,
+    };
+    let (_, body, _) = send(&h, get_from("/api/auth/setup", LAN)).await;
+    assert_eq!(json(&body)["needed"], false);
+  }
+
+  #[tokio::test]
+  async fn a_demo_is_read_from_other_origins() {
+    let h = harness_demo();
+    let req = with_headers(
+      get_from("/api/library", LAN),
+      &[(header::ORIGIN, "http://tauri.localhost")],
+    );
+    let (_, _, res) = send(&h, req).await;
+    assert_eq!(
+      res.headers().get(header::ACCESS_CONTROL_ALLOW_ORIGIN),
+      Some(&HeaderValue::from_static("*"))
+    );
   }
 }

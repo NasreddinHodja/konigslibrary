@@ -168,14 +168,14 @@ describe('setting up', () => {
 
   it('is needed only while the server says so', async () => {
     fakeServer(() => json({ needed: true }));
-    expect(await auth.setupNeeded()).toBe(true);
+    expect((await auth.fetchSetup()).needed).toBe(true);
     fakeServer(() => json({ needed: false }));
-    expect(await auth.setupNeeded()).toBe(false);
+    expect((await auth.fetchSetup()).needed).toBe(false);
   });
 
   it("can't be checked on a server from before accounts", async () => {
     fakeServer(() => json({ entries: [] }));
-    await expect(auth.setupNeeded()).rejects.toThrow('Not a konigslibrary server');
+    await expect(auth.fetchSetup()).rejects.toThrow('Not a konigslibrary server');
   });
 });
 

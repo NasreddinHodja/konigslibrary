@@ -78,4 +78,16 @@ describe('settings of the local server', () => {
     render(Settings);
     expect(await screen.findByText('Could not load settings')).toBeInTheDocument();
   });
+
+  it('leaves the manga directory and account out on a demo', async () => {
+    fakeServer((url) =>
+      url.pathname === '/api/auth/setup' ? json({ needed: false, demo: true }) : undefined
+    );
+    render(Settings);
+    expect(await screen.findByText(/This is a demo server/)).toBeInTheDocument();
+    expect(screen.queryByPlaceholderText('/path/to/manga')).not.toBeInTheDocument();
+    expect(screen.queryByText('manga directory')).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '› library' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'log out' })).not.toBeInTheDocument();
+  });
 });

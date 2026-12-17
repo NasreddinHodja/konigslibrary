@@ -403,7 +403,11 @@ fn check_username(raw: &str) -> Option<String> {
 }
 
 pub async fn get_setup(State(state): State<SharedState>) -> Response {
-  Json(json!({ "needed": !state.auth.store.has_admin() })).into_response()
+  Json(json!({
+    "needed": !state.demo && !state.auth.store.has_admin(),
+    "demo": state.demo,
+  }))
+  .into_response()
 }
 
 #[derive(Deserialize)]

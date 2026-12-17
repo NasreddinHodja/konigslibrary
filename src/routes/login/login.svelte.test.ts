@@ -197,4 +197,12 @@ describe('the login screen', () => {
     await user.click(screen.getByRole('button', { name: 'settings' }));
     expect(nav.goto).toHaveBeenCalledWith('/settings');
   });
+
+  it('goes straight to the library of a demo', async () => {
+    localStorage.setItem('kl:serverUrl', SERVER);
+    fakeServer(() => json({ needed: false, demo: true }));
+    render(Login);
+    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/', { replace: true }));
+    expect(screen.queryByRole('heading', { name: 'log in' })).not.toBeInTheDocument();
+  });
 });

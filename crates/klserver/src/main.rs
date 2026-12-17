@@ -28,6 +28,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
   if std::env::args().nth(1).as_deref() == Some("reset-admin") {
     return reset_admin(&config);
   }
+  let demo = config.demo(std::env::var("KL_DEMO").ok().as_deref())?;
   let proxies = TrustedProxies::parse(&std::env::var("KL_TRUSTED_PROXIES").unwrap_or_default())?;
   let proxied = !proxies.is_empty();
   // Unlike the library database, no fallback: sessions in a temp directory
@@ -67,6 +68,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     db,
     static_dir,
     auth,
+    demo,
   });
 
   let addr: SocketAddr = format!("{host}:{port}").parse()?;
@@ -77,8 +79,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
   // A preset token is already known to whoever set it, and the desktop app
   // keeps its sidecar's output in a log users paste into bug reports.
-  let setup_token = state.auth.setup_token().filter(|_| preset.is_none());
+  // A demo has no admin to create.
+  let setup_token = state
+    .auth
+    .setup_token()
+    .filter(|_| preset.is_none() && !demo);
   print_banner(scheme, bound.port(), setup_token.as_deref());
+  if demo {
+    println!("  Demo: anyone who can reach this server can read its library.\n");
+  }
   if let Some(warning) = tls::plain_http_warning(tls.is_some(), proxied, bound.ip(), outward_ip()) {
     eprintln!("[konigslibrary] Warning: {warning}\n");
   }

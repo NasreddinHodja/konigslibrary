@@ -12,6 +12,7 @@
     fetchMe,
     fetchSessions,
     fetchWaitingLogins,
+    isDemo,
     logout,
     revokeSession,
     type Session,
@@ -20,6 +21,7 @@
 
   /// `null` once known to be logged out.
   let me: { username: string | null } | null | undefined = $state(undefined);
+  let demo = $state(false);
   let loadError: string | null = $state(null);
   let sessions: Session[] = $state([]);
   let waiting: WaitingLogin[] = $state([]);
@@ -55,7 +57,9 @@
     waitingTimer = setTimeout(loadWaiting, WAITING_POLL);
   }
 
-  onMount(() => {
+  onMount(async () => {
+    demo = await isDemo();
+    if (demo) return;
     fetchMe().then(
       (result) => {
         me = result;
@@ -127,7 +131,9 @@
 </script>
 
 <div class="flex flex-col gap-3 border-t border-ink3 pt-3">
-  {#if loadError}
+  {#if demo}
+    <p>This is a demo server: anyone can read it, with no account.</p>
+  {:else if loadError}
     <p role="alert" class="text-ink">► <span>{loadError}</span></p>
   {:else if me === undefined}
     <Skeleton class="h-8 w-full pointer-coarse:h-10" />

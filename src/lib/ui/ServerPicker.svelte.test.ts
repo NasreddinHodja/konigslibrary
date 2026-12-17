@@ -107,6 +107,21 @@ describe('switching', () => {
     expect(localStorage.getItem('kl:serverToken')).toBeNull();
   });
 
+  it('goes straight to the library of a demo, which has no login', async () => {
+    const user = userEvent.setup();
+    remember([
+      { url: HOME, name: 'home' },
+      { url: WORK, name: 'work' }
+    ]);
+    fakeServer(() => json({ needed: false, demo: true }));
+    renderPicker();
+    await user.click(screen.getByRole('button', { name: 'switch…' }));
+    await user.click(row(/^work/));
+    await vi.waitFor(() => expect(nav.goto).toHaveBeenCalledWith('/'));
+    expect(nav.goto).not.toHaveBeenCalledWith('/login');
+    expect(localStorage.getItem('kl:serverUrl')).toBe(WORK);
+  });
+
   it('says on its row why a server would not connect, and stays on the old one', async () => {
     const user = userEvent.setup();
     remember([

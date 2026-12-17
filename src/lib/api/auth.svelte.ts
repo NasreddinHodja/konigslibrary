@@ -91,14 +91,22 @@ async function startSession(res: Response, fallback: string) {
   loggedOut = false;
 }
 
-/// Whether the server still has no admin, so the setup screen comes first.
-export async function setupNeeded(signal?: AbortSignal): Promise<boolean> {
-  const res = await fetch(apiUrl('/api/auth/setup'), { signal });
+/// `needed`: the server still has no admin, so the setup screen comes first.
+/// `demo`: its library is open to anyone, with no accounts or settings.
+export async function fetchSetup(): Promise<{ needed: boolean; demo: boolean }> {
+  const res = await fetch(apiUrl('/api/auth/setup'));
   if (!res.ok) throw new Error(`Server responded with ${res.status}`);
   const body = await res.json();
   if (typeof body?.needed !== 'boolean') throw new Error('Not a konigslibrary server');
-  return body.needed;
+  return { needed: body.needed, demo: body.demo === true };
 }
+
+/// Whether the server is a demo; one that can't say isn't.
+export const isDemo = (): Promise<boolean> =>
+  fetchSetup().then(
+    ({ demo }) => demo,
+    () => false
+  );
 
 function postJson(path: string, body: unknown): Promise<Response> {
   return fetch(apiUrl(path), {

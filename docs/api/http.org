@@ -3,7 +3,7 @@
 
 The API served by =konigslibrary-server= (=crates/klserver=). The desktop app's Share to LAN runs the same server. Routes are defined in =crates/klserver/src/routes.rs=.
 
-Any path not listed here serves the built SPA, falling back to its =index.html=.
+Any path not listed here serves the built SPA, falling back to its =index.html=. A [[*Demo mode][demo]] serves fewer routes.
 
 * Conventions
 
@@ -41,16 +41,20 @@ Failed logins back off: after 5, each failure doubles the wait, up to 15 minutes
 
 From anyone else they're ignored, and the client is the peer address.
 
+* Demo mode
+
+With =KL_DEMO=1=, the library routes, =GET /api/ping= and =GET /api/auth/setup= are all there is, and none needs a session. Every other path under =/api/= is a =404= with a JSON error: there's no login, account or settings. The routes are listed on their own in =router=, so a new one isn't in the demo until it's added there.
+
 * Auth
 
 Defined in =crates/klserver/src/auth.rs=.
 
 ** GET /api/auth/setup
 
-Whether the server still needs its admin. No session needed.
+Whether the server still needs its admin, and whether it's a [[*Demo mode][demo]], which never does. No session needed.
 
 #+begin_src json
-{ "needed": true }
+{ "needed": true, "demo": false }
 #+end_src
 
 ** POST /api/auth/setup

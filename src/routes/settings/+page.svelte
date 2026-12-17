@@ -14,6 +14,7 @@
   } from '#lib/keyboard/keybindings.svelte.ts';
   import { onMount } from 'svelte';
   import { isLocalServer, getServerUrl, reducedMotion } from '#lib/utils/constants.ts';
+  import { isDemo } from '#lib/api/auth.svelte.ts';
   import { fetchServerSettings, saveServerSettings } from '#lib/api/klserver.ts';
   import { isAndroid, isNative } from '#lib/utils/platform.ts';
   import { showError, showSuccess } from '#lib/ui/toast.svelte.ts';
@@ -112,13 +113,18 @@
 
   // The page's sections, for the jump links; some only exist on some builds.
   // Android can't read shared storage by path; manga come in through Upload.
-  const sections = [
-    { id: 'library', label: 'library', show: isLocalServer || (native && !android) },
-    { id: 'server', label: 'server', show: isLocalServer || native },
-    { id: 'theme', label: 'theme', show: true },
-    { id: 'shortcuts', label: 'shortcuts', show: !isMobile },
-    { id: 'diagnostics', label: 'diagnostics', show: native }
-  ].filter((s) => s.show);
+  // A demo's manga directory isn't the visitor's to see or change.
+  let demo = $state(false);
+  const hasLibrary = $derived(isLocalServer ? !demo : native && !android);
+  const sections = $derived(
+    [
+      { id: 'library', label: 'library', show: hasLibrary },
+      { id: 'server', label: 'server', show: isLocalServer || native },
+      { id: 'theme', label: 'theme', show: true },
+      { id: 'shortcuts', label: 'shortcuts', show: !isMobile },
+      { id: 'diagnostics', label: 'diagnostics', show: native }
+    ].filter((s) => s.show)
+  );
   let deviceDir = $state(getMangaDir());
 
   async function browseDeviceDir() {
@@ -152,8 +158,10 @@
 
   $effect(nativeBackOrHome);
 
-  onMount(() => {
+  onMount(async () => {
     if (!isLocalServer) return;
+    demo = await isDemo();
+    if (demo) return;
     fetchServerSettings()
       .then((data) => (mangaDir = data.mangaDir || ''))
       .catch(() => (error = 'Could not load settings'))
@@ -214,7 +222,7 @@
     </nav>
   </div>
 
-  {#if isLocalServer || (native && !android)}
+  {#if hasLibrary}
     <section
       id="settings-library"
       class="flex scroll-mt-[calc(1rem+var(--safe-top))] flex-col gap-3 panel p-3"
